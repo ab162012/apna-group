@@ -1,5 +1,5 @@
 // Gali card — used by the home preview and the Mohalla board.
-import { since, shareWhatsApp, SITE_URL } from './site.js';
+import { since, shareWhatsApp, btnInner, SITE_URL } from './site.js';
 import { statusLine } from './galis.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,16 +25,16 @@ export function renderGaliCard(g, { compact = false, onReport } = {}) {
     <p class="gali-meta">${g.reporters} ${g.reporters === 1 ? 'report' : 'reports'}</p>
     ${compact ? '' : `
     <div class="gali-actions">
-      ${g.status !== 'gayi' ? '<button class="btn btn-gayi btn-sm" type="button" data-report="gayi">Meri gali mein bijli gayi</button>' : ''}
-      ${g.status !== 'hai' ? '<button class="btn btn-hai btn-sm" type="button" data-report="hai">Aa gayi</button>' : ''}
-      ${g.status !== 'none' ? '<button class="btn btn-sm" type="button" data-share>WhatsApp</button>' : ''}
+      ${g.status !== 'gayi' ? `<button class="btn btn-gayi" type="button" data-report="gayi">${btnInner('Meri gali mein bijli gayi')}</button>` : ''}
+      ${g.status !== 'hai' ? `<button class="btn btn-hai" type="button" data-report="hai">${btnInner('Aa gayi')}</button>` : ''}
+      ${g.status !== 'none' ? `<button class="btn" type="button" data-share>${btnInner('WhatsApp')}</button>` : ''}
     </div>`}`;
   el.querySelectorAll('[data-report]').forEach((b) =>
     b.addEventListener('click', () => onReport && onReport(g, b.dataset.report)));
   const share = el.querySelector('[data-share]');
   if (share) share.addEventListener('click', () => {
     const line = statusLine(g, since(g.since));
-    shareWhatsApp(`⚡ BIJLI GAYI! — ${g.status === 'gayi' ? 'Bijli gayi' : 'Bijli hai'}\n${line}${g.demo && !g.mine ? ' (demo data)' : ''}\nApni gali ka status yahan dalo: ${SITE_URL}/mohalla/`);
+    shareWhatsApp(`BIJLI GAYI! — ${g.status === 'gayi' ? 'Bijli gayi' : 'Bijli hai'}\n${line}${g.demo && !g.mine ? ' (demo data)' : ''}\nApni gali ka status yahan dalo: ${SITE_URL}/mohalla/`);
   });
   return el;
 }

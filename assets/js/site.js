@@ -6,6 +6,9 @@ import { art } from './stickers.js';
 export const SITE_NAME = 'BIJLI GAYI!';
 export const SITE_URL = location.origin;
 
+/** Inside of an Arrow Fill Button: label + circle with the arrow (two, so one slides out as the next slides in). */
+export const btnInner = (label) => `<span class="btn-t">${label}</span><i class="btn-c" aria-hidden="true">${icon('arrow')}${icon('arrow')}</i>`;
+
 const NAV = [
   ['Main menu', [
     { href: '/', label: 'Home', ico: 'home' },
@@ -43,7 +46,7 @@ function renderHeader() {
   el.className = 'site-header';
   el.innerHTML = `
     <div class="topbar">${logo}
-      <a class="btn btn-primary btn-sm" href="/quote/"${cur('/quote/')}>Quote</a>
+      <a class="btn btn-primary" href="/quote/"${cur('/quote/')}>${btnInner('Quote')}</a>
       <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Menu">${icon('menu')}</button>
     </div>
     <div class="scrim" data-close></div>
@@ -53,7 +56,7 @@ function renderHeader() {
         <button class="icon-btn side-x" type="button" data-close aria-label="Menu band karo">${icon('x')}</button>
       </div>
       <nav aria-label="Main">${NAV.map(([t, l]) => `<p class="side-title">${t}</p><ul>${l.map(item).join('')}</ul>`).join('')}</nav>
-      <a class="btn btn-primary side-quote" href="/quote/" data-tip="Quote"${cur('/quote/')}>${icon('quote')}<span>Solar / UPS quote</span></a>
+      <a class="btn btn-primary side-quote" href="/quote/" data-tip="Quote"${cur('/quote/')}>${btnInner('Solar / UPS quote')}</a>
     </aside>`;
 
   const menu = el.querySelector('[data-menu]');
@@ -161,8 +164,8 @@ export function shareCard(opts) {
       <div class="sc-link"></div>
     </div>
     <div class="share-actions">
-      <button class="btn btn-primary" type="button" data-wa>WhatsApp pe bhejo</button>
-      <button class="btn" type="button" data-copy>Copy text</button>
+      <button class="btn btn-primary" type="button" data-wa>${btnInner('WhatsApp pe bhejo')}</button>
+      <button class="btn" type="button" data-copy>${btnInner('Copy text')}</button>
     </div>`;
   wrap.querySelector('.sc-big').textContent = opts.big;
   wrap.querySelector('.sc-line').textContent = opts.line;

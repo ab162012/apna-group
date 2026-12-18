@@ -28,6 +28,7 @@ function validPhone(v) {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (form.querySelector('[aria-busy]')) return;
   const name = $('q-name'), city = $('q-city'), phone = $('q-phone'), bill = $('q-bill');
   const interests = [...form.querySelectorAll('input[name="interest"]:checked')].map((c) => c.value);
   const problems = [];
@@ -59,6 +60,9 @@ form.addEventListener('submit', (e) => {
     $('q-msg').value.trim() ? `Paigham: ${$('q-msg').value.trim()}` : '',
   ].filter(Boolean).join('\n');
   lastUrl = `https://wa.me/${QUOTE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  const send = form.querySelector('[type=submit]');
+  send.setAttribute('aria-busy', 'true'); // no second tab on a double tap
+  setTimeout(() => send.removeAttribute('aria-busy'), 1200);
   window.open(lastUrl, '_blank', 'noopener');
   const done = $('done');
   done.hidden = false;

@@ -49,7 +49,7 @@ export function pakistanGlobe(root) {
     const box = panel.querySelector('.panel-list');
     box.replaceChildren(...list.slice(0, 2).map((g) => renderGaliCard(g, { compact: true })));
     panel.querySelector('a').href = `/mohalla/?city=${encodeURIComponent(name)}`;
-    panel.querySelector('a').textContent = `${name} ka board kholo`;
+    panel.querySelector('.btn-t').textContent = `${name} ka board kholo`;
     if (!visible) draw();
   }
 

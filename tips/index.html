@@ -30,25 +30,25 @@
       <div class="wrap">
         <h2 class="headline left"><span class="accent" aria-hidden="true">apna hisaab</span>Ab Check Karo</h2>
         <div class="row" style="margin-top:20px">
-          <a class="btn" href="/slab/">Slab Bachao</a>
-          <a class="btn" href="/ups/">UPS Calculator</a>
+          <a class="btn btn-hai" href="/slab/"><span class="btn-t">Slab Bachao</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
+          <a class="btn btn-hai" href="/ups/"><span class="btn-t">UPS Calculator</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
         </div>
       </div>
     </section>
   </main>
   <footer data-site-footer></footer>
   <script type="module">
-    import { TIPS, shareWhatsApp, SITE_URL } from '/assets/js/site.js';
+    import { TIPS, shareWhatsApp, btnInner, SITE_URL } from '/assets/js/site.js';
     const wrap = document.getElementById('tips');
     TIPS.forEach((t, i) => {
       const el = document.createElement('article');
       el.className = 'tip-card card';
       el.innerHTML = `<span class="tip-num">${String(i + 1).padStart(2, '0')}</span><h2 class="tip-title"></h2><p></p>
-        <button class="btn btn-primary btn-sm" type="button">WhatsApp pe bhejo</button>`;
+        <button class="btn btn-primary" type="button">${btnInner('WhatsApp pe bhejo')}</button>`;
       el.querySelector('.tip-title').textContent = t.title;
       el.querySelector('p').textContent = t.body;
       el.querySelector('button').addEventListener('click', () =>
-        shareWhatsApp(`💡 Bijli tip: ${t.title}\n${t.body}\nAur tips: ${SITE_URL}/tips/`));
+        shareWhatsApp(`Bijli tip: ${t.title}\n${t.body}\nAur tips: ${SITE_URL}/tips/`));
       wrap.appendChild(el);
     });
   </script>
