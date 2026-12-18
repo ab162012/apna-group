@@ -37,118 +37,55 @@
   <header data-site-header></header>
   <main>
 
-    <!-- HERO: the sticker flood is decoration only, the two buttons are the action -->
-    <section class="hero" id="hero">
+    <!-- STATUS -->
+    <section class="hero">
       <div class="wrap hero-in">
         <div class="hero-copy">
           <h1 class="hero-title">Bijli <span id="hero-word">Gayi?</span></h1>
-          <p class="lead" id="hero-lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
+          <p class="lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
           <div class="hero-act">
             <button class="btn btn-gayi btn-big" type="button" id="btn-gayi" aria-pressed="false"><span class="btn-t">Bijli gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
             <button class="btn btn-hai btn-big" type="button" id="btn-hai" aria-pressed="false"><span class="btn-t">Aa gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
           </div>
         </div>
-        <!-- [3D: hero fan / mohalla scene — placeholder] -->
-        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
-      </div>
-      <div class="flood" id="flood"></div>
-    </section>
-
-    <!-- STATUS STRIP -->
-    <section class="strip" id="meri-gali">
-      <div class="wrap strip-grid">
-        <div class="strip-now">
-          <h2 id="mine-title">Aapki gali mein bijli hai ya gayi?</h2>
-          <p class="timer" id="timer" role="timer" hidden></p>
-          <p id="timer-note">Upar button dabao: timer shuru hoga aur family group ke liye card ban jayega.</p>
-        </div>
-        <div>
-          <label class="field gali-field">
+        <div class="hero-status">
+          <label class="field">
             <span>Gali ka naam (card pe aayega)</span>
             <input type="text" id="my-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" autocomplete="off">
           </label>
-          <div id="status-card"></div>
+          <div id="status-card">
+            <div class="share-card">
+              <h2 class="sc-ask">Aapki gali mein bijli hai ya gayi?</h2>
+              <p class="sc-line">Button dabao: timer shuru hoga aur family group ke liye card ban jayega.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- GLOBE -->
-    <section class="globe" id="pakistan">
-      <div class="globe-head">
-        <h2>Pakistan mein kahan gayi?</h2>
-        <p>Sheher ke dot pe click karo aur wahan ki galiyan dekho. <span class="demo-tag">Demo data</span></p>
-      </div>
-      <div class="globe-grid">
-        <div class="globe-stage">
-          <canvas class="globe-gl" aria-hidden="true"></canvas>
-          <canvas class="globe-over" aria-hidden="true"></canvas>
-          <div class="cities cities-l"></div>
-          <div class="cities cities-r"></div>
-        </div>
-        <div class="globe-panel" aria-live="polite">
-          <h3></h3>
-          <p class="panel-count"></p>
-          <div class="panel-list"></div>
-          <a class="btn btn-hai" href="/mohalla/"><span class="btn-t">Board kholo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-        </div>
-      </div>
-      <p class="globe-key"><span><i class="dot-gayi"></i>Bijli gayi</span><span><i class="dot-hai"></i>Bijli hai</span></p>
-    </section>
-
-    <!-- TOOLS: every tile works right here -->
+    <!-- LINKS TO THE TOOLS -->
     <section class="section">
       <div class="wrap">
-        <h2>Yahin check karo</h2>
-        <div class="bento">
-
-          <div class="tile">
-            <label class="find"><span class="sr">Gali dhoondo</span><input type="search" id="t-q" value="Gali" autocomplete="off" placeholder="Gali ya area likho"></label>
-            <div class="find-list" id="t-list" aria-live="polite"></div>
-            <a class="btn tile-go" href="/mohalla/"><span class="btn-t">Mohalla board</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
-          <div class="tile">
-            <div class="mini">
-              <p class="mini-q">Is mahine kitni units?</p>
-              <div class="dial" id="t-dial" aria-hidden="true"></div>
-              <input type="range" id="t-units" min="100" max="250" value="185" aria-label="Units">
-              <p class="mini-a" id="t-slab" aria-live="polite"></p>
-            </div>
-            <a class="btn tile-go" href="/slab/"><span class="btn-t">Slab Bachao</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
-          <div class="tile">
-            <div class="mini">
-              <p class="mini-q">3 ghante kya chalana hai?</p>
-              <div class="chips" id="t-ups"></div>
-              <p class="mini-a"><b id="t-ah"></b> <span>lead-acid battery</span></p>
-            </div>
-            <a class="btn tile-go" href="/ups/"><span class="btn-t">UPS calculator</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
-          <div class="tile">
-            <div class="mini" id="t-meters"></div>
-            <a class="btn tile-go" href="/slab/#watchlist"><span class="btn-t">Meter watchlist</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
-          <div class="tile">
-            <div class="mini">
-              <label class="switch"><span>DC inverter pankha</span><input type="checkbox" role="switch" id="t-fan" checked></label>
-              <p class="watts" id="t-watts" aria-live="polite"></p>
-              <p id="t-fan-note"></p>
-            </div>
-            <a class="btn tile-go" href="/tips/"><span class="btn-t">Bijli bachao tips</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
-          <div class="tile">
-            <div class="mini">
-              <p class="mini-q">Kis ka quote chahiye?</p>
-              <div class="compose" id="t-msg"></div>
-              <div class="chips" id="t-quote"></div>
-            </div>
-            <a class="btn tile-go" id="t-quote-go" href="/quote/"><span class="btn-t">Solar / UPS quote</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
-          </div>
-
+        <h2>Bijli ka hisaab</h2>
+        <div class="links">
+          <article class="card link-card">
+            <svg class="ico" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>
+            <h3>Slab Bachao</h3>
+            <p>201st unit sab se mehngi hai. Dekho aap kitni door ho.</p>
+            <a class="btn" href="/slab/"><span class="btn-t">Slab check karo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
+          </article>
+          <article class="card link-card">
+            <svg class="ico" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10v4" /><path d="M14 10v4" /><path d="M22 14v-4" /><path d="M6 10v4" /><rect x="2" y="6" width="16" height="12" rx="2" /></svg>
+            <h3>UPS Calculator</h3>
+            <p>Kitne Ah ki battery aur kitne VA ka inverter chahiye.</p>
+            <a class="btn" href="/ups/"><span class="btn-t">UPS size nikalo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
+          </article>
+          <article class="card link-card">
+            <svg class="ico" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>
+            <h3>Bijli Bachao Tips</h3>
+            <p>Chhoti aadatein, kam bill.</p>
+            <a class="btn" href="/tips/"><span class="btn-t">Tips dekho</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
+          </article>
         </div>
       </div>
     </section>

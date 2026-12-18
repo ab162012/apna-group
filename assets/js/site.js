@@ -1,7 +1,6 @@
 // BIJLI GAYI! — shared header, footer and helpers (share card, storage, timers).
 
 import { icon } from './icons.js';
-import { art } from './stickers.js';
 
 export const SITE_NAME = 'BIJLI GAYI!';
 export const SITE_URL = location.origin;
@@ -34,34 +33,18 @@ function renderHeader() {
   document.addEventListener('click', (e) => { if (!el.contains(e.target)) show(false); });
 }
 
-// Our own little backup unit, fanned out behind the footer panel.
-const unit = (fill, screen) => `<svg viewBox="0 0 220 330" aria-hidden="true">
-  <rect x="5" y="5" width="210" height="320" rx="30" fill="${fill}" stroke="#210100" stroke-width="6"/>
-  <rect x="24" y="24" width="172" height="150" rx="16" fill="#210100"/>${screen}
-  <circle cx="62" cy="222" r="24" fill="#210100"/><path d="M62 222v-15" stroke="#FECE79" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="134" cy="214" r="11" fill="#FECE79" stroke="#210100" stroke-width="5"/><circle cx="170" cy="230" r="11" fill="#FECE79" stroke="#210100" stroke-width="5"/>
-  <path d="M40 274h140M40 290h140M40 306h140" stroke="#210100" stroke-width="5" stroke-linecap="round"/></svg>`;
-const on = (name) => `<g transform="translate(55 44) scale(1.1)">${art[name]}</g>`;
-
 function renderFooter() {
   const el = document.querySelector('[data-site-footer]');
   if (!el) return;
   el.className = 'site-footer';
-  el.innerHTML = `
-    <div class="foot-art" aria-hidden="true">
-      ${unit('#B14A36', on('candle'))}${unit('#FECE79', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="800" fill="#E6A341">201</text>')}${unit('#FECE79', on('pankha'))}${unit('#B14A36', on('surya'))}
+  el.innerHTML = `<div class="wrap">
+    <div class="foot-top">
+      <nav class="foot-links" aria-label="Footer">${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</nav>
+      <a class="btn btn-primary" href="/quote/">${btnInner('Solar / UPS quote')}</a>
     </div>
-    <div class="foot-panel">
-      <div class="foot-links">
-        <ul><li><a href="/">Home</a></li><li><a href="/mohalla/">Mohalla board</a></li></ul>
-        <ul><li><a href="/slab/">Slab Bachao</a></li><li><a href="/ups/">UPS calculator</a></li></ul>
-        <ul><li><a href="/quote/">Solar / UPS quote</a></li><li><a href="/tips/">Bijli tips</a></li></ul>
-        <ul><li><a href="/about/">About / FAQ</a></li></ul>
-      </div>
-      <p class="honest"><strong>Honest data:</strong> bijli ka status sirf mohallay walon ki reports se aata hai, yeh official loadshedding schedule nahi. "Demo data" sirf misaal hai. Bill estimates base rate par hain, taxes/adjustments extra.</p>
-      <div class="foot-base"><span>Made for Banao Express</span><span class="foot-logo">Bijli <b>Gayi!</b></span><span>©2026</span></div>
-      <div class="foot-stickers" aria-hidden="true">${Object.keys(art).slice(0, 12).map((n) => `<svg viewBox="0 0 100 100">${art[n]}</svg>`).join('')}</div>
-    </div>`;
+    <p class="honest">Bijli ka status sirf mohallay walon ki reports se aata hai, yeh official loadshedding schedule nahi. Bill estimates base rate par hain, taxes/adjustments extra.</p>
+    <p class="foot-base"><span>Made for Banao Express</span><span>©2026</span></p>
+  </div>`;
 }
 
 // ---------- storage ----------
@@ -136,8 +119,9 @@ export function shareCard(opts) {
     <div class="share-card ${opts.tone === 'gayi' ? 'gayi' : ''}" data-slot="3d-share-card">
       <div class="sc-brand">Bijli <span>Gayi!</span></div>
       <div class="sc-big"></div>
+      ${opts.timer ? '<p class="timer" role="timer"></p>' : ''}
       <div class="sc-line"></div>
-      <div class="sc-foot"><div class="sc-link"></div><svg class="sc-art" viewBox="0 0 100 100" aria-hidden="true">${art[opts.tone === 'gayi' ? 'candle' : 'bulb']}</svg></div>
+      <div class="sc-link"></div>
     </div>
     <div class="share-actions">
       <button class="btn btn-primary" type="button" data-wa>${btnInner('WhatsApp pe bhejo')}</button>
@@ -166,33 +150,12 @@ export function toast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
 }
 
-// ---------- fan SVG [3D: hero fan / mohalla — placeholder] ----------
-export function fanSVG() {
-  return `
-  <svg class="fan" viewBox="0 0 200 200" role="img" aria-label="Pankha">
-    <circle cx="100" cy="100" r="96" class="fan-ring" fill="none" stroke="#210100" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-    <g class="blades">
-      ${[0, 120, 240].map((a) => `
-        <path transform="rotate(${a} 100 100)" d="M100 100 C 92 70, 88 30, 100 10 C 116 30, 114 72, 100 100 Z"
-              fill="#E6A341" stroke="#210100" stroke-width="4" stroke-linejoin="round"/>`).join('')}
-    </g>
-    <circle cx="100" cy="100" r="18" fill="#8C0902" stroke="#210100" stroke-width="4"/>
-    <circle cx="100" cy="100" r="6" fill="#FECE79"/>
-  </svg>`;
-}
-
 // ---------- tips (real only — from the build file) ----------
 export const TIPS = [
   { id: 'ac26', title: 'AC 26°C pe chalao, 22 pe nahi', body: 'Har ek degree kam karne se taqreeban 6% zyada bijli lagti hai.' },
   { id: 'dcfan', title: 'DC inverter pankha', body: 'DC inverter fan 30–35W leta hai, purana pankha 75–100W.' },
   { id: 'led', title: '12W LED = 100W bulb', body: 'Ek 12W LED purane 100W bulb ki jagah le leti hai.' },
-  { id: 'slab', title: '200 units se upar mat jao', body: 'Har mahine 200 units ya kam rakho to protected status bacha rehta hai. 201st unit sab se mehngi unit hai.' },
   { id: 'inverterac', title: 'Inverter AC', body: 'Inverter AC purane non-inverter AC se 30–50% kam bijli leta hai.' },
 ];
-export function tipOfTheDay(d = new Date()) {
-  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-  return TIPS[day % TIPS.length];
-}
-
 renderHeader();
 renderFooter();

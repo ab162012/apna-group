@@ -93,11 +93,8 @@ function paint() {
   countTo($('o-lead'), lead, (n) => `${Math.round(n)} Ah`);
   $('o-lith').textContent = `${Math.round(lith[1])}–${Math.round(lith[0])} Ah`;
   $('o-va').textContent = watts ? `${va.toLocaleString('en-PK')} VA` : '—';
-  countTo($('battery-label'), lead, (n) => `${Math.round(n)} Ah`);
-  $('battery-fill').style.height = `${Math.min(100, (lead / 400) * 100)}%`;
   $('verdict').textContent = watts
     ? `${batteryText(lead)} + ${va.toLocaleString('en-PK')}VA inverter`
     : 'Upar se kuch add karo';
-  $('ups-cta').href = `/quote/?interest=ups&watts=${watts}&ah=${Math.round(lead)}`;
 }
 paint();
