@@ -2,15 +2,94 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#210100">
+  <meta name="description" content="One battery. Twelve houses. Ninety seconds. Mohalla bachao.">
   <title>BIJLI GAYI! — Mohalla Bachao</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main id="app">
-    <section id="screen-start" class="screen"></section>
-    <section id="screen-game" class="screen" hidden></section>
-    <section id="screen-end" class="screen" hidden></section>
+
+    <!-- START -->
+    <section id="screen-start" class="screen active">
+      <div class="start-inner">
+        <h1 class="title">Bijli<br>Gayi!</h1>
+        <p class="subtitle">Mohalla Bachao</p>
+        <p class="oneline">One battery. Twelve houses. Ninety seconds.</p>
+        <p class="howto">Ghar tap karo to bijli do. Dobara tap karo to band. Battery bachao, mohalla khush rakho — 90 second tak.</p>
+        <div class="btns">
+          <button class="btn btn-main" id="btn-play">Play</button>
+          <button class="btn btn-alt" id="btn-daily">Daily Mohalla <span id="daily-num"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <div class="stat stat-battery">
+          <!-- [3D: hero house / UPS unit] -->
+          <div class="slot slot-ups" data-slot="3d-ups-unit"><span class="ups-icon">UPS</span></div>
+          <div class="stat-col">
+            <span class="stat-val" id="battery-val">100%</span>
+            <div class="bar"><div class="bar-fill" id="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="stat stat-timer"><span class="stat-val big" id="timer-val">90</span></div>
+        <div class="stat stat-mood">
+          <span class="stat-label">Mood</span>
+          <div class="bar"><div class="bar-fill" id="mood-fill"></div></div>
+        </div>
+        <div class="stat stat-score"><span class="stat-label">Score</span><span class="stat-val" id="score-val">0</span></div>
+      </header>
+
+      <!-- [3D: mohalla scene] -->
+      <div class="slot slot-scene" data-slot="3d-mohalla-scene">
+        <div class="houses" id="houses"></div>
+      </div>
+
+      <div class="shout" id="shout" aria-live="polite"></div>
+
+      <!-- BIJLI GAYI moment -->
+      <div class="overlay overlay-cut" id="overlay-cut">
+        <div class="overlay-text">Bijli<br>Gayi!</div>
+      </div>
+      <!-- [3D: bijli return moment] -->
+      <div class="overlay overlay-return slot" data-slot="3d-bijli-return" id="overlay-return">
+        <div class="overlay-text">Bijli<br>Aa Gayi!</div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen">
+      <div class="end-inner">
+        <!-- [3D: end screen trophy/battery] -->
+        <div class="slot slot-trophy" data-slot="3d-end-trophy">
+          <div class="score-card">
+            <div class="score-label">Score</div>
+            <div class="score-big" id="end-score">0</div>
+          </div>
+        </div>
+        <div class="end-stats">
+          <div><span id="end-saved">0</span><small>ghar bache</small></div>
+          <div><span id="end-battery">0%</span><small>battery bachi</small></div>
+          <div><span id="end-mood">0</span><small>mood</small></div>
+        </div>
+        <div class="end-grid" id="end-grid"></div>
+        <div class="tip">
+          <div class="tip-label">Bijli tip</div>
+          <p id="end-tip"></p>
+        </div>
+        <a class="btn btn-quote" id="btn-quote" hidden target="_blank" rel="noopener">Agli dafa? Solar / UPS quote lo</a>
+        <div class="btns">
+          <button class="btn btn-main" id="btn-share">WhatsApp Share</button>
+          <button class="btn btn-alt" id="btn-again">Play Again</button>
+          <button class="btn btn-alt" id="btn-daily2">Daily Mohalla</button>
+        </div>
+      </div>
+    </section>
+
   </main>
   <script type="module" src="js/main.js"></script>
 </body>
