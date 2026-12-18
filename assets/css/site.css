@@ -298,6 +298,86 @@ input[type='range'] { width: 100%; accent-color: var(--garnet); height: 32px; }
 .lost { text-align: center; padding: 60px 0; display: grid; justify-items: center; gap: 18px; }
 .lost .slot-fan { width: min(260px, 70vw); aspect-ratio: 1; }
 
+/* ---------- home ---------- */
+.hero { padding: 28px 0 20px; border-bottom: var(--line); transition: background .5s ease, color .5s ease; }
+.hero-grid { display: grid; gap: 10px; align-items: center; }
+.hero-title { font-size: clamp(3.6rem, 17vw, 8rem); }
+.hero-copy .lead { margin-top: 16px; }
+.hero-kicker { display: inline-block; padding: 4px 12px; border: 2px solid currentColor; border-radius: 999px; margin-bottom: 6px; }
+.slot-hero-fan { width: min(300px, 74vw); aspect-ratio: 1; margin: 0 auto; transition: opacity .5s ease; }
+@media (max-width: 859px) {
+  .hero-grid { position: relative; }
+  .slot-hero-fan { position: absolute; top: -10px; right: 12px; width: min(128px, 32vw); }
+  .hero-copy .lead { font-size: 1.05rem; }
+}
+@media (min-width: 860px) {
+  .hero { padding: 56px 0 48px; }
+  .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .slot-hero-fan { width: 100%; max-width: 380px; }
+}
+/* screen dims when bijli gayi: dark section, light text (contrast rule) */
+body.is-gayi .hero { background: var(--bistre); color: var(--butter); }
+body.is-gayi .hero .accent { text-shadow: none; }
+body.is-gayi .slot-hero-fan { opacity: .55; }
+body.is-gayi .fan circle:first-child { stroke: var(--butter); }
+body.is-gayi .hero-kicker { color: var(--butter); background: var(--indian-red); border-color: var(--indian-red); }
+
+.status-strip { background: var(--goldfinch); border-bottom: var(--line); padding: 28px 0; transition: background .5s; }
+body.is-gayi .status-strip { background: var(--indian-red); color: var(--butter); }
+body.is-gayi .status-strip .field > span { color: var(--butter); }
+.status-q { font-size: clamp(1.8rem, 7.5vw, 3rem); }
+.status-q span { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 4px; }
+.status-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.btn-big { min-height: 76px; font-size: clamp(1.2rem, 5vw, 1.6rem); border-radius: var(--radius); }
+.btn-big[aria-pressed='true'] { outline: 4px solid var(--bistre); outline-offset: 3px; }
+body.is-gayi .btn-big[aria-pressed='true'] { outline-color: var(--butter); }
+.gali-name { max-width: 520px; }
+.status-out { display: grid; gap: 18px; margin-top: 20px; }
+@media (min-width: 760px) { .status-out { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+.ups-timer { background: var(--bistre); color: var(--butter); border-radius: var(--radius); padding: 18px 20px; border: var(--line); }
+.timer { font-size: clamp(3rem, 14vw, 4.4rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; margin: 6px 0; color: var(--goldfinch); }
+
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; justify-content: space-between; }
+.board-note { margin: 10px 0 18px; }
+.board-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 22px; }
+
+.tools { margin-top: 24px; }
+.tool-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 22px;
+  background: var(--butter); color: var(--bistre);
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 3px solid var(--butter);
+  box-shadow: 5px 5px 0 var(--goldfinch);
+  transition: transform .1s ease;
+}
+.tool-card:hover { transform: translate(-2px, -2px); }
+.tool-card .label { color: var(--garnet); }
+.tool-go { margin-top: auto; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.tip-day h3 { margin: 8px 0; }
+.tip-day .row { margin-top: 14px; }
+
+/* ---------- gali cards ---------- */
+.gali-card {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--butter);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  border-top-width: 10px;
+  border-top-color: var(--goldfinch);
+}
+.gali-card.gayi { border-top-color: var(--indian-red); }
+.gali-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.gali-name { font-size: 1.25rem; }
+.gali-where { font-size: .95rem; }
+.gali-since { font-weight: 700; font-size: 1.05rem; margin-top: 4px; }
+.gali-card.gayi .gali-since { color: var(--garnet); }
+.gali-meta { font-size: .85rem; }
+.gali-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
 @media (prefers-reduced-motion: reduce) {
   .fan .blades { animation-duration: 3s; }
   * { scroll-behavior: auto !important; }

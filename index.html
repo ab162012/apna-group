@@ -5,21 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FECE79">
   <meta name="description" content="Apni gali ki bijli, mohallay ki zubaan se — loadshedding board, slab trap warning, UPS sizing aur solar quotes.">
+  <meta property="og:title" content="BIJLI GAYI! — Apni gali ki bijli, mohallay ki zubaan se">
+  <meta property="og:description" content="Gali ka status, 201 unit ka trap, UPS battery size aur solar quote — ek jagah.">
   <title>BIJLI GAYI! — Apni gali ki bijli</title>
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
   <header data-site-header></header>
   <main>
-    <section class="page-hero">
-      <div class="wrap">
-        <h1 class="headline left"><span class="accent" aria-hidden="true">mohalla ki zubaan</span>Bijli Gayi!</h1>
-        <p class="lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="label hero-kicker" id="hero-kicker">Abhi: bijli hai</p>
+          <h1 class="headline left hero-title"><span class="accent" aria-hidden="true">apni gali ki</span>Bijli Gayi!</h1>
+          <p class="lead">Apni gali ki bijli, mohallay ki zubaan se. Report karo, mohalla board dekho, 201 unit ka trap pakro, aur UPS ka sahi size jaano.</p>
+        </div>
+        <!-- [3D: hero fan / mohalla scene — placeholder] -->
+        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
       </div>
     </section>
-    <section class="section"><div class="wrap"><p class="label">Jald aa raha hai</p></div></section>
+
+    <!-- STATUS STRIP -->
+    <section class="status-strip" id="status">
+      <div class="wrap">
+        <h2 class="status-q">Aapki gali mein bijli <span>hai</span> ya <span>gayi?</span></h2>
+        <div class="status-btns">
+          <button class="btn btn-gayi btn-big" type="button" id="btn-gayi">Bijli Gayi</button>
+          <button class="btn btn-hai btn-big" type="button" id="btn-hai">Aa Gayi</button>
+        </div>
+        <label class="field gali-name">
+          <span>Gali ka naam (share card ke liye, optional)</span>
+          <input type="text" id="my-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" autocomplete="off">
+        </label>
+        <div class="status-out" id="status-out" hidden>
+          <div class="ups-timer">
+            <p class="label" id="timer-label">UPS pe chal raha hai</p>
+            <p class="timer" id="timer">00:00</p>
+            <p class="small" id="timer-note"></p>
+          </div>
+          <div id="status-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD PREVIEW -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="headline left"><span class="accent" aria-hidden="true">gali gali</span>Mohalla Board</h2>
+          <span class="demo-tag">Demo data</span>
+        </div>
+        <p class="board-note">Status sirf logon ki reports se. Koi official schedule nahi.</p>
+        <!-- [3D: gali houses strip — placeholder] -->
+        <div class="slot board-preview" data-slot="3d-gali-strip" id="board-preview"></div>
+        <a class="btn" href="/mohalla/">Poora board dekho</a>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section section-dark">
+      <div class="wrap">
+        <h2 class="headline left"><span class="accent" aria-hidden="true">kaam ke</span>Tools</h2>
+        <div class="grid grid-3 tools">
+          <a class="tool-card" href="/slab/">
+            <span class="label">Slab Bachao</span>
+            <h3>201 ka trap</h3>
+            <p>Dekho mehngay slab se kitni units door ho. 201st unit sab se mehngi unit hai.</p>
+            <span class="tool-go">Check karo →</span>
+          </a>
+          <a class="tool-card" href="/ups/">
+            <span class="label">UPS Kitni Battery</span>
+            <h3>Battery size</h3>
+            <p>Pankhay, bulb, TV daalo — kitne Ah ki battery aur kitne VA ka inverter.</p>
+            <span class="tool-go">Hisaab lagao →</span>
+          </a>
+          <a class="tool-card" href="/quote/">
+            <span class="label">Solar Quote</span>
+            <h3>Quote lo</h3>
+            <p>Quote request bhejein, companies aap se rabta karengi.</p>
+            <span class="tool-go">Request bhejo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIP OF THE DAY -->
+    <section class="section">
+      <div class="wrap">
+        <div class="tip-day card">
+          <p class="label">Aaj ki tip</p>
+          <h3 id="tip-title"></h3>
+          <p id="tip-body"></p>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" type="button" id="tip-share">WhatsApp pe bhejo</button>
+            <a class="btn btn-sm" href="/tips/">Aur tips</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <footer data-site-footer></footer>
-  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/home.js"></script>
 </body>
 </html>
