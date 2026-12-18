@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FECE79">
-  <meta name="description" content="Apni gali ki bijli, mohallay ki zubaan se — loadshedding board, slab trap warning, UPS sizing aur solar quotes.">
+  <meta name="description" content="Bijli bachao tips: AC 26°C, LED, DC inverter fan, 200 units ka protected status.">
   <title>Bijli Bachao Tips — BIJLI GAYI!</title>
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
@@ -14,12 +14,39 @@
     <section class="page-hero">
       <div class="wrap">
         <h1 class="headline left"><span class="accent" aria-hidden="true">asli tips</span>Bijli Bachao</h1>
-        <p class="lead">Chhoti aadatein, kam bill.</p>
+        <p class="lead">Chhoti aadatein, kam bill. Har tip family group mein bhejo.</p>
       </div>
     </section>
-    <section class="section"><div class="wrap"><p class="label">Jald aa raha hai</p></div></section>
+    <section class="section">
+      <div class="wrap">
+        <div class="grid grid-2 tips" id="tips"></div>
+      </div>
+    </section>
+    <section class="section section-dark">
+      <div class="wrap">
+        <h2 class="headline left"><span class="accent" aria-hidden="true">apna hisaab</span>Ab Check Karo</h2>
+        <div class="row" style="margin-top:20px">
+          <a class="btn" href="/slab/">Slab Bachao</a>
+          <a class="btn" href="/ups/">UPS Calculator</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer data-site-footer></footer>
-  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module">
+    import { TIPS, shareWhatsApp, SITE_URL } from '/assets/js/site.js';
+    const wrap = document.getElementById('tips');
+    TIPS.forEach((t, i) => {
+      const el = document.createElement('article');
+      el.className = 'tip-card card';
+      el.innerHTML = `<span class="tip-num">${String(i + 1).padStart(2, '0')}</span><h2 class="tip-title"></h2><p></p>
+        <button class="btn btn-primary btn-sm" type="button">WhatsApp pe bhejo</button>`;
+      el.querySelector('.tip-title').textContent = t.title;
+      el.querySelector('p').textContent = t.body;
+      el.querySelector('button').addEventListener('click', () =>
+        shareWhatsApp(`💡 Bijli tip: ${t.title}\n${t.body}\nAur tips: ${SITE_URL}/tips/`));
+      wrap.appendChild(el);
+    });
+  </script>
 </body>
 </html>
