@@ -3,8 +3,8 @@
 // For other unit counts we scale the average per-unit rate from those two figures
 // and say so on the page (rough base estimate, taxes/adjustments extra).
 import { store, rs, shareCard, toast, SITE_URL } from './site.js';
+import { SLAB } from './calc.js';
 
-export const SLAB = 200;
 const PROT_200 = 2355;
 const UNPROT_201 = 5811;
 const PROT_RATE = PROT_200 / 200;     // average Rs/unit from the 200-unit figure

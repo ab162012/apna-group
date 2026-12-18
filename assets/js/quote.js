@@ -10,8 +10,8 @@ const form = $('quote-form');
 
 // prefill interest + context from the UPS / slab pages (?interest=ups&watts=..&ah=..)
 const params = new URLSearchParams(location.search);
-const want = (params.get('interest') || '').toLowerCase();
-form.querySelectorAll('input[name="interest"]').forEach((c) => { if (c.value.toLowerCase() === want) c.checked = true; });
+const want = (params.get('interest') || '').toLowerCase().split(',');
+form.querySelectorAll('input[name="interest"]').forEach((c) => { if (want.includes(c.value.toLowerCase())) c.checked = true; });
 if (params.get('watts') && Number(params.get('watts')) > 0) {
   $('q-msg').value = `UPS calculator: ${Number(params.get('watts'))}W load, ~${Number(params.get('ah'))}Ah lead-acid battery chahiye.`;
 }

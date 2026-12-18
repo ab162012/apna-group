@@ -1,5 +1,6 @@
 // UPS calculator — watts and formula exactly as in the build file.
 import { store } from './site.js';
+import { batteryAh, LEAD_DEPTH } from './calc.js';
 
 export const APPLIANCES = [
   { id: 'fan', name: 'Ceiling fan', watts: 75 },
@@ -11,12 +12,10 @@ export const APPLIANCES = [
   { id: 'ac', name: '1-ton inverter AC', watts: 900 },
 ];
 
-const V = 12;
-const LEAD_DEPTH = 0.5, LITH_DEPTH = [0.8, 0.9], EFF = 0.85;
+const LITH_DEPTH = [0.8, 0.9];
 const VA_SIZES = [1000, 1500, 2000, 3000, 5000, 7500, 10000];
 const BATTERY_SIZES = [100, 135, 150, 165, 180, 200, 210];
 
-export function batteryAh(watts, hours, depth) { return (watts * hours) / V / depth / EFF; }
 export function inverterVA(watts) {
   const need = (watts / 0.8) * 1.25;
   return VA_SIZES.find((s) => s >= need) || Math.ceil(need / 1000) * 1000;
