@@ -2,7 +2,7 @@
 //   200 units protected ≈ Rs 2,355 base · 201 units unprotected ≈ Rs 5,811 base.
 // For other unit counts we scale the average per-unit rate from those two figures
 // and say so on the page (rough base estimate, taxes/adjustments extra).
-import { store, rs, shareCard, toast, SITE_URL } from './site.js';
+import { store, rs, countTo, shareCard, toast, SITE_URL } from './site.js';
 import { SLAB } from './calc.js';
 import { icon } from './icons.js';
 
@@ -53,7 +53,7 @@ function paint() {
     warn.className = 'slab-warn safe';
   }
 
-  $('bill').textContent = '≈ ' + rs(bill);
+  countTo($('bill'), bill, (n) => '≈ ' + rs(n));
   const notes = [];
   if (u > SLAB && p) notes.push(`200 pe rukte to ≈ ${rs(PROT_200)}. Farq ≈ ${rs(bill - PROT_200)}. Aur agle 6 mahine protected status nahi milega.`);
   else if (!p && u <= SLAB) notes.push('Aap protected nahi, is liye saari units pe slab rate. 6 mahine lagataar 200 ya kam rakho to protected ban sakte ho.');

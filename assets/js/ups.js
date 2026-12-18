@@ -1,5 +1,5 @@
 // UPS calculator — watts and formula exactly as in the build file.
-import { store } from './site.js';
+import { store, countTo } from './site.js';
 import { icon } from './icons.js';
 import { batteryAh, LEAD_DEPTH } from './calc.js';
 
@@ -89,11 +89,11 @@ function paint() {
   const lith = LITH_DEPTH.map((d) => batteryAh(watts, h, d));
   const va = inverterVA(watts);
 
-  $('o-watts').textContent = `${watts} W`;
-  $('o-lead').textContent = `${Math.round(lead)} Ah`;
+  countTo($('o-watts'), watts, (n) => `${Math.round(n)} W`);
+  countTo($('o-lead'), lead, (n) => `${Math.round(n)} Ah`);
   $('o-lith').textContent = `${Math.round(lith[1])}–${Math.round(lith[0])} Ah`;
   $('o-va').textContent = watts ? `${va.toLocaleString('en-PK')} VA` : '—';
-  $('battery-label').textContent = `${Math.round(lead)} Ah`;
+  countTo($('battery-label'), lead, (n) => `${Math.round(n)} Ah`);
   $('battery-fill').style.height = `${Math.min(100, (lead / 400) * 100)}%`;
   $('verdict').textContent = watts
     ? `${batteryText(lead)} + ${va.toLocaleString('en-PK')}VA inverter`

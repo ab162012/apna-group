@@ -40,26 +40,30 @@
 
     <!-- HERO: the sticker flood is decoration only, the two buttons are the action -->
     <section class="hero" id="hero">
-      <div class="hero-copy">
-        <h1 class="hero-title">Bijli <span id="hero-word">Gayi?</span></h1>
-        <p class="lead" id="hero-lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
-        <div class="hero-act">
-          <button class="btn btn-gayi btn-big" type="button" id="btn-gayi" aria-pressed="false"><span class="btn-t">Bijli gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
-          <button class="btn btn-hai btn-big" type="button" id="btn-hai" aria-pressed="false"><span class="btn-t">Aa gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1 class="hero-title">Bijli <span id="hero-word">Gayi?</span></h1>
+          <p class="lead" id="hero-lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
+          <div class="hero-act">
+            <button class="btn btn-gayi btn-big" type="button" id="btn-gayi" aria-pressed="false"><span class="btn-t">Bijli gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
+            <button class="btn btn-hai btn-big" type="button" id="btn-hai" aria-pressed="false"><span class="btn-t">Aa gayi</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
+          </div>
         </div>
+        <!-- [3D: hero fan / mohalla scene — placeholder] -->
+        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
       </div>
       <div class="flood" id="flood"></div>
     </section>
 
-    <!-- MERI GALI -->
-    <section class="section mine" id="meri-gali">
-      <div class="wrap mine-grid">
-        <!-- [3D: hero fan / mohalla scene — placeholder] -->
-        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
-        <div class="mine-body">
+    <!-- STATUS STRIP -->
+    <section class="strip" id="meri-gali">
+      <div class="wrap strip-grid">
+        <div class="strip-now">
           <h2 id="mine-title">Aapki gali mein bijli hai ya gayi?</h2>
-          <p class="timer" id="timer" hidden>00:00</p>
+          <p class="timer" id="timer" role="timer" hidden></p>
           <p id="timer-note">Upar button dabao: timer shuru hoga aur family group ke liye card ban jayega.</p>
+        </div>
+        <div>
           <label class="field gali-field">
             <span>Gali ka naam (card pe aayega)</span>
             <input type="text" id="my-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" autocomplete="off">
@@ -70,7 +74,7 @@
     </section>
 
     <!-- GLOBE -->
-    <section class="globe section-dark" id="pakistan">
+    <section class="globe" id="pakistan">
       <div class="globe-head">
         <h2>Pakistan mein kahan gayi?</h2>
         <p>Sheher ke dot pe click karo aur wahan ki galiyan dekho. <span class="demo-tag">Demo data</span></p>

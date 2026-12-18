@@ -42,14 +42,14 @@
           </fieldset>
         </form>
 
-        <div class="slab-out" aria-live="polite">
+        <div class="slab-out">
           <div class="slab-meter">
             <div class="slab-meter-head">
               <span class="label">Mehngay slab se faasla</span>
               <span class="label">200</span>
             </div>
             <div class="slab-bar"><div class="slab-fill" id="slab-fill"></div><div class="slab-mark"></div></div>
-            <p class="slab-warn" id="slab-warn"></p>
+            <p class="slab-warn" id="slab-warn" role="status"></p>
           </div>
           <div class="card bill">
             <p class="label">Andazan base bill</p>
@@ -61,7 +61,7 @@
     </section>
 
     <!-- COMPARISON -->
-    <section class="section section-dark" id="compare">
+    <section class="section" id="compare">
       <div class="wrap">
         <h2 class="headline left"><span class="accent" aria-hidden="true">sirf 1 unit</span>200 vs 201</h2>
         <div class="compare">
@@ -90,7 +90,7 @@
     <section class="section" id="watchlist">
       <div class="wrap">
         <h2 class="headline left"><span class="accent" aria-hidden="true">har mahine</span>Meter Watchlist</h2>
-        <p style="margin:12px 0 20px">Ghar, dukaan, kirayedaar — har meter ki reading daalo. 200 se pehle hi warning milegi. Sab kuch sirf aapke phone mein save hota hai.</p>
+        <p class="section-intro">Ghar, dukaan, kirayedaar — har meter ki reading daalo. 200 se pehle hi warning milegi. Sab kuch sirf aapke phone mein save hota hai.</p>
         <div class="meters" id="meters"></div>
         <p class="empty" id="meters-empty">Abhi koi meter nahi. Neeche se add karo.</p>
         <form class="card meter-add" id="meter-add" novalidate>
@@ -102,7 +102,7 @@
               <option value="kirayedaar">Kirayedaar</option>
             </select>
           </label>
-          <p class="field-error" id="m-error" hidden>Meter ka naam likhein.</p>
+          <p class="field-error" id="m-error" role="alert" hidden>Meter ka naam likhein.</p>
           <button class="btn btn-primary" type="submit"><span class="btn-t">Meter add karo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
         </form>
       </div>
@@ -112,7 +112,7 @@
     <section class="section section-garnet cta">
       <div class="wrap">
         <h2 class="headline left"><span class="accent" aria-hidden="true">200 se neeche</span>Solar se bachao</h2>
-        <p style="margin:12px 0 20px">Har mahine 200 ke qareeb? Solar ya UPS ka quote mangwao — companies aap se rabta karengi.</p>
+        <p class="section-intro">Har mahine 200 ke qareeb? Solar ya UPS ka quote mangwao — companies aap se rabta karengi.</p>
         <a class="btn btn-hai" href="/quote/"><span class="btn-t">Solar / UPS quote lo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
       </div>
     </section>

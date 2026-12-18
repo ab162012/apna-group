@@ -19,7 +19,7 @@
       <div class="wrap">
         <h1 class="headline left"><span class="accent" aria-hidden="true">gali gali</span>Mohalla Board</h1>
         <p class="lead">Kis gali mein bijli hai, kis mein gayi — mohallay walon ki reports se. Koi official schedule nahi.</p>
-        <p style="margin-top:12px"><span class="demo-tag">Seed list = demo data</span></p>
+        <p class="section-intro"><span class="demo-tag">Seed list = demo data</span></p>
       </div>
     </section>
 
@@ -37,17 +37,17 @@
       </div>
     </section>
 
-    <section class="section section-dark" id="add">
+    <section class="section" id="add">
       <div class="wrap add-gali">
         <div>
           <h2 class="headline left"><span class="accent" aria-hidden="true">apni</span>Gali Add Karo</h2>
-          <p style="margin-top:12px">Aapki gali list mein nahi? Add karo — yeh sirf aapke phone mein save hoti hai (no login).</p>
+          <p class="section-intro">Aapki gali list mein nahi? Add karo — yeh sirf aapke phone mein save hoti hai (no login).</p>
         </div>
         <form class="card add-form" id="add-form" novalidate>
           <label class="field"><span>City</span><input type="text" id="a-city" maxlength="40" placeholder="e.g. Lahore" required></label>
           <label class="field"><span>Area</span><input type="text" id="a-area" maxlength="60" placeholder="e.g. Johar Town" required></label>
           <label class="field"><span>Gali ka naam</span><input type="text" id="a-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" required></label>
-          <p class="field-error" id="a-error" hidden>City, area aur gali — teeno likhein.</p>
+          <p class="field-error" id="a-error" role="alert" hidden>City, area aur gali — teeno likhein.</p>
           <button class="btn btn-primary btn-block" type="submit"><span class="btn-t">Gali add karo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
         </form>
       </div>

@@ -1,4 +1,4 @@
-import { store, since, clock, fanSVG, shareCard, SITE_URL } from './site.js';
+import { store, since, clock, setDigits, fanSVG, shareCard, SITE_URL } from './site.js';
 import { allGalis } from './galis.js';
 import { SLAB, batteryAh } from './calc.js';
 import { stickerFlood } from './sticker-flood.js';
@@ -40,9 +40,10 @@ function paint() {
   $('btn-gayi').setAttribute('aria-pressed', String(gayi));
   $('btn-hai').setAttribute('aria-pressed', String(me?.status === 'hai'));
   $('hero-word').textContent = !me ? 'Gayi?' : gayi ? 'Gayi!' : 'Hai!';
+  $('hero-lead').textContent = !me ? 'Apni gali ki bijli, mohallay ki zubaan se.' : gayi ? 'UPS pe chal raha hai.' : 'Bijli wapas hai.';
   $('timer').hidden = !me;
   if (me) {
-    $('mine-title').textContent = gayi ? 'UPS pe chal raha hai' : 'Bijli wapas hai';
+    $('mine-title').textContent = gayi ? 'Itni der se gayi hai' : 'Itni der se chal rahi hai';
     $('timer-note').textContent = gayi ? 'Dekho aapka UPS kitni der nikalta hai.' : me.lastOutage ? `Pichli dafa ${since(Date.now() - me.lastOutage)} gayi rahi.` : 'Jaye to upar "Bijli gayi" dabao.';
   }
   tick();
@@ -50,9 +51,7 @@ function paint() {
 }
 function tick() {
   if (!me) return;
-  const t = clock(Date.now() - me.since);
-  $('timer').textContent = t;
-  $('hero-lead').textContent = me.status === 'gayi' ? `UPS pe ${t} se.` : `${t} se chal rahi hai.`;
+  setDigits($('timer'), clock(Date.now() - me.since));
 }
 function paintCard() {
   const out = $('status-card');

@@ -6,7 +6,7 @@ import { allGalis } from './galis.js';
 import { renderGaliCard } from './board.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-const BUTTER = '#FECE79', BISTRE = '#210100', GOLD = '#E6A341', RED = '#B14A36';
+const BUTTER = '#FECE79', BISTRE = '#210100', GOLD = '#E6A341', RED = '#B14A36', GARNET = '#8C0902';
 
 // side = which edge of the globe the city's button sits on
 const CITIES = [
@@ -67,8 +67,11 @@ export function pakistanGlobe(root) {
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    // edge of the globe
+    const R = 0.4 * H * view.scale * 0.999;
+    ctx.beginPath(); ctx.arc(W / 2 - sideways, H / 2 + DROP * R, R, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = BISTRE; ctx.stroke();
     const r = Math.max(1.1, H * view.scale * 0.0017);
-    ctx.fillStyle = BUTTER;
+    ctx.fillStyle = GARNET;
     for (let i = 0; i < PK.length; i += 2) {
       const p = project(PK[i], PK[i + 1]);
       if (p.z > 0.1) { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); }
@@ -80,9 +83,8 @@ export function pakistanGlobe(root) {
       if (p.z < 0.1 || zoom < 0.85) continue;
       const on = c.name === picked, b = c.btn.getBoundingClientRect();
       const ex = (c.side === 'l' ? b.right : b.left) - box.left, ey = b.top + b.height / 2 - box.top;
-      ctx.strokeStyle = on ? BUTTER : GOLD;
-      ctx.globalAlpha = on ? 1 : 0.55;
-      ctx.lineWidth = on ? 2 : 1.2;
+      ctx.strokeStyle = on ? GARNET : BISTRE;
+      ctx.lineWidth = on ? 3 : 1.5;
       ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + (p.x - ex) * 0.35, ey); ctx.lineTo(p.x, p.y); ctx.stroke();
       ctx.globalAlpha = 1;
     }
@@ -91,12 +93,12 @@ export function pakistanGlobe(root) {
       if (p.z < 0.1) continue;
       const on = c.name === picked, size = on ? 8.5 : 5.5;
       if (on) {
-        ctx.globalAlpha = 1 - beat; ctx.strokeStyle = BUTTER; ctx.lineWidth = 2;
+        ctx.globalAlpha = 1 - beat; ctx.strokeStyle = GARNET; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(p.x, p.y, size + beat * 20, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
       }
       ctx.beginPath(); ctx.arc(p.x, p.y, size, 0, 7);
       ctx.fillStyle = c.state === 'gayi' ? RED : GOLD; ctx.fill();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = BISTRE; ctx.stroke();
+      ctx.lineWidth = 5; ctx.strokeStyle = BISTRE; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = BUTTER; ctx.stroke();
     }
   }
 
@@ -118,8 +120,8 @@ export function pakistanGlobe(root) {
     canvas.width = W * dpr; canvas.height = H * dpr;
     try {
       globe = createGlobe(canvas, {
-        devicePixelRatio: 1, width: W * dpr, height: H * dpr, phi: HOME.phi, theta: HOME.theta, scale: 1.05,
-        dark: 1, diffuse: 1.1, mapSamples: 16000, mapBrightness: 2.6, baseColor: rgb(RED), markerColor: rgb(RED), glowColor: rgb('#8C0902').map((v) => v * 0.55),
+        devicePixelRatio: dpr, width: W * dpr, height: H * dpr, phi: HOME.phi, theta: HOME.theta, scale: 1.05,
+        dark: 1, diffuse: 1, mapSamples: 16000, mapBrightness: 1, baseColor: rgb(BUTTER), markerColor: rgb(GOLD), glowColor: rgb(BUTTER),
         markers: [], offset: [0, 0], onRender,
       });
     } catch { zoom = 1; view = { ...HOME, scale: SCALE }; draw(); } // no WebGL: Pakistan and the dots still show

@@ -37,7 +37,7 @@
           <button class="btn" type="button" id="example"><span class="btn-t">Misaal: 2 pankhay + 4 LED + TV + laptop, 3 ghante</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></button>
         </form>
 
-        <div class="ups-out" aria-live="polite">
+        <div class="ups-out">
           <!-- [3D: UPS unit / battery — placeholder] -->
           <div class="slot slot-ups" data-slot="3d-ups-unit">
             <div class="battery">
@@ -46,9 +46,9 @@
               <div class="battery-label" id="battery-label">0 Ah</div>
             </div>
           </div>
-          <div class="card card-dark verdict">
+          <div class="card verdict">
             <p class="label">Faisla</p>
-            <p class="verdict-big" id="verdict"></p>
+            <p class="verdict-big" id="verdict" role="status"></p>
           </div>
           <dl class="ups-stats">
             <div><dt>Total load</dt><dd id="o-watts">0 W</dd></div>
@@ -70,7 +70,7 @@
     <section class="section section-garnet cta">
       <div class="wrap">
         <h2 class="headline left"><span class="accent" aria-hidden="true">sahi size</span>UPS ka Quote</h2>
-        <p style="margin:12px 0 20px">Size pata chal gaya? Quote request bhejein, companies aap se rabta karengi.</p>
+        <p class="section-intro">Size pata chal gaya? Quote request bhejein, companies aap se rabta karengi.</p>
         <a class="btn btn-hai" href="/quote/?interest=ups" id="ups-cta"><span class="btn-t">UPS / solar quote lo</span><i class="btn-c" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a>
       </div>
     </section>

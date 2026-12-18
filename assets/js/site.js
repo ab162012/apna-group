@@ -91,7 +91,7 @@ function renderFooter() {
   el.className = 'site-footer';
   el.innerHTML = `
     <div class="foot-art" aria-hidden="true">
-      ${unit('#E6A341', on('candle'))}${unit('#B14A36', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="800" fill="#E6A341">201</text>')}${unit('#E6A341', on('pankha'))}${unit('#B14A36', on('surya'))}
+      ${unit('#B14A36', on('candle'))}${unit('#FECE79', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="800" fill="#E6A341">201</text>')}${unit('#FECE79', on('pankha'))}${unit('#B14A36', on('surya'))}
     </div>
     <div class="foot-panel">
       <div class="foot-links">
@@ -131,6 +131,24 @@ export function clock(ms) {
   const pad = (n) => String(n).padStart(2, '0');
   return h ? `${h}:${pad(m)}:${pad(x)}` : `${pad(m)}:${pad(x)}`;
 }
+/** Timer text in equal slots, because Baloo's digits are not all the same width. */
+export function setDigits(el, text) {
+  el.innerHTML = [...text].map((c) => `<i${c === ':' ? ' class="co"' : ''}>${c}</i>`).join('');
+  el.classList.toggle('long', text.length > 5);
+  el.setAttribute('aria-label', text);
+}
+/** Number counts to its new value in 300 ms (straight there with reduced motion). */
+export function countTo(el, to, format) {
+  cancelAnimationFrame(el.raf);
+  const from = el.value ?? to, t0 = performance.now();
+  if (from === to || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.value = to; el.textContent = format(to); return; }
+  (function step(now) {
+    const t = Math.min(1, Math.max(0, (now - t0) / 300));
+    el.value = t < 1 ? from + (to - from) * (1 - (1 - t) ** 3) : to;
+    el.textContent = format(el.value);
+    if (t < 1) el.raf = requestAnimationFrame(step);
+  })(t0);
+}
 export const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-PK');
 
 // ---------- share ----------
@@ -161,7 +179,7 @@ export function shareCard(opts) {
       <div class="sc-brand">Bijli <span>Gayi!</span></div>
       <div class="sc-big"></div>
       <div class="sc-line"></div>
-      <div class="sc-link"></div>
+      <div class="sc-foot"><div class="sc-link"></div><svg class="sc-art" viewBox="0 0 100 100" aria-hidden="true">${art[opts.tone === 'gayi' ? 'candle' : 'bulb']}</svg></div>
     </div>
     <div class="share-actions">
       <button class="btn btn-primary" type="button" data-wa>${btnInner('WhatsApp pe bhejo')}</button>
