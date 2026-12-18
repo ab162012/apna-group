@@ -88,7 +88,7 @@ function renderFooter() {
   el.className = 'site-footer';
   el.innerHTML = `
     <div class="foot-art" aria-hidden="true">
-      ${unit('#E6A341', on('candle'))}${unit('#B14A36', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="900" fill="#E6A341">201</text>')}${unit('#E6A341', on('pankha'))}${unit('#B14A36', on('surya'))}
+      ${unit('#E6A341', on('candle'))}${unit('#B14A36', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="800" fill="#E6A341">201</text>')}${unit('#E6A341', on('pankha'))}${unit('#B14A36', on('surya'))}
     </div>
     <div class="foot-panel">
       <div class="foot-links">
