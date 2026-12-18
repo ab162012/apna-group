@@ -12,10 +12,10 @@ export const btnInner = (label) => `<span class="btn-t">${label}</span><i class=
 const NAV = [
   ['Main menu', [
     { href: '/', label: 'Home', ico: 'home' },
-    { href: '/mohalla/', label: 'Mohalla', ico: 'map', sub: [['#board-top', 'Gali board', 'eye'], ['#add', 'Gali add karo', 'plus']] },
+    { href: '/mohalla/', label: 'Mohalla', ico: 'map', sub: [['#board-top', 'Gali board'], ['#add', 'Gali add karo']] },
   ]],
   ['Hisaab', [
-    { href: '/slab/', label: 'Slab', ico: 'gauge', sub: [['#calc', 'Calculator', 'calc'], ['#compare', '200 vs 201', 'zap'], ['#watchlist', 'Meter watchlist', 'clock']] },
+    { href: '/slab/', label: 'Slab', ico: 'gauge', sub: [['#calc', 'Calculator'], ['#compare', '200 vs 201'], ['#watchlist', 'Meter watchlist']] },
     { href: '/ups/', label: 'UPS', ico: 'battery' },
   ]],
   ['Aur', [
@@ -39,21 +39,21 @@ function renderHeader() {
     return `<li class="side-item${open ? ' open' : ''}">
       <div class="side-row"><a href="${n.href}" data-tip="${n.label}"${cur(n.href)}>${icon(n.ico)}<span>${n.label}</span></a>
       ${n.sub ? `<button class="side-chev" type="button" aria-expanded="${!!open}" aria-label="${n.label} ke hissay">${icon('chev')}</button>` : ''}</div>
-      ${n.sub ? `<ul class="side-sub">${n.sub.map(([h, l, i]) => `<li><a href="${n.href}${h}">${icon(i)}<span>${l}</span></a></li>`).join('')}</ul>` : ''}
+      ${n.sub ? `<ul class="side-sub">${n.sub.map(([h, l]) => `<li><a href="${n.href}${h}"><span>${l}</span></a></li>`).join('')}</ul>` : ''}
     </li>`;
   };
-  const logo = `<a class="logo" href="/" aria-label="Bijli Gayi! home"><i class="logo-mark">${icon('zap')}</i><span class="logo-text">Bijli <b>Gayi!</b></span></a>`;
+  const logo = `<a class="logo" href="/" aria-label="Bijli Gayi! home"><i class="logo-mark">${icon('zap', 24)}</i><span class="logo-text">Bijli <b>Gayi!</b></span></a>`;
   el.className = 'site-header';
   el.innerHTML = `
     <div class="topbar">${logo}
       <a class="btn btn-primary" href="/quote/"${cur('/quote/')}>${btnInner('Quote')}</a>
-      <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Menu">${icon('menu')}</button>
+      <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Menu">${icon('menu', 24)}</button>
     </div>
     <div class="scrim" data-close></div>
     <aside class="sidebar" id="sidebar">
       <div class="side-head">${logo}
-        <button class="icon-btn side-fold" type="button" data-rail aria-label="Sidebar chhota ya bara karo">${icon('panel')}</button>
-        <button class="icon-btn side-x" type="button" data-close aria-label="Menu band karo">${icon('x')}</button>
+        <button class="icon-btn side-fold" type="button" data-rail aria-label="Sidebar chhota ya bara karo">${icon('panel', 24)}</button>
+        <button class="icon-btn side-x" type="button" data-close aria-label="Menu band karo">${icon('x', 24)}</button>
       </div>
       <nav aria-label="Main">${NAV.map(([t, l]) => `<p class="side-title">${t}</p><ul>${l.map(item).join('')}</ul>`).join('')}</nav>
       <a class="btn btn-primary side-quote" href="/quote/" data-tip="Quote"${cur('/quote/')}>${btnInner('Solar / UPS quote')}</a>

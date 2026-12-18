@@ -117,7 +117,6 @@ small, .small { font-size: 1rem; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; line-height: 1; text-decoration: none; white-space: nowrap; }
 .logo b { color: var(--garnet); font-weight: 800; }
 .logo-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--garnet); color: var(--goldfinch); flex: none; }
-.logo-mark .ico path { fill: currentColor; }
 .topbar { position: sticky; top: 0; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 8px 10px 8px 16px; background: var(--butter); border-bottom: var(--line); }
 .topbar .logo { margin-right: auto; }
 .site-header { position: sticky; top: 0; z-index: 50; }
@@ -140,13 +139,12 @@ small, .small { font-size: 1rem; }
 .side-row a[aria-current] { background: var(--butter); box-shadow: var(--shadow); font-weight: 700; }
 .side-row a[aria-current] .ico { color: var(--garnet); }
 .side-chev { position: absolute; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
-.side-chev .ico { width: 18px; transition: transform .2s; }
+.side-chev .ico { transition: transform .2s; }
 .open > .side-row .side-chev .ico { transform: rotate(180deg); }
 .side-sub { display: none !important; padding-left: 34px; }
 .open > .side-sub { display: grid !important; }
 .side-sub a { min-height: 44px !important; font-size: .98rem !important; }
 .side-sub a:hover { background: color-mix(in srgb, var(--goldfinch) 60%, var(--butter)); }
-.side-sub .ico { width: 19px; }
 .side-quote { margin-top: auto; }
 
 @media (min-width: 1000px) {
@@ -257,9 +255,9 @@ input[type='text'], input[type='tel'], input[type='number'], input[type='search'
 }
 textarea { min-height: 96px; resize: vertical; }
 select { appearance: none; -webkit-appearance: none; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23210100'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23210100' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: calc(100% - 14px) 50%;
-  background-size: 12px 8px; background-repeat: no-repeat; padding-right: 36px; }
+  background-size: 20px 20px; background-repeat: no-repeat; padding-right: 42px; }
 input::placeholder, textarea::placeholder { color: var(--bistre); opacity: .55; }
 .field-error { color: var(--garnet); font-size: .9rem; font-weight: 700; }
 input[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--garnet); box-shadow: 0 0 0 2px var(--garnet); }
@@ -492,7 +490,7 @@ mark { background: var(--goldfinch); color: inherit; border-radius: 5px; padding
 .meter.over { border-color: var(--garnet); }
 .meter.near .meter-msg, .meter.over .meter-msg { color: var(--garnet); font-weight: 700; }
 .meter-head { display: flex; justify-content: space-between; align-items: center; }
-.meter-del { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--bistre); background: none; cursor: pointer; font-weight: 700; }
+.meter-del { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--bistre); background: none; cursor: pointer; font-weight: 700; }
 .meter-add { display: grid; gap: 14px; max-width: 520px; }
 
 /* ---------- ups ---------- */
@@ -507,7 +505,7 @@ mark { background: var(--goldfinch); color: inherit; border-radius: 5px; padding
 .ap-name input { width: 70px; padding-right: 8px; }
 .ap-hint { width: 100%; }
 .stepper { display: flex; align-items: center; gap: 6px; flex: none; }
-.stepper button { width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--goldfinch); font-size: 1.4rem; font-weight: 800; cursor: pointer; line-height: 1; }
+.stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--goldfinch); font-size: 1.4rem; font-weight: 800; cursor: pointer; line-height: 1; }
 .stepper button:active { transform: scale(.92); }
 .stepper output { min-width: 28px; text-align: center; font-size: 1.3rem; font-weight: 800; }
 .ups-out { display: grid; gap: 16px; }

@@ -1,5 +1,6 @@
 // UPS calculator — watts and formula exactly as in the build file.
 import { store } from './site.js';
+import { icon } from './icons.js';
 import { batteryAh, LEAD_DEPTH } from './calc.js';
 
 export const APPLIANCES = [
@@ -43,9 +44,9 @@ APPLIANCES.forEach((a) => {
       : a.editable ? `<input type="number" data-w="${a.id}" min="1" max="500" inputmode="numeric" aria-label="${a.name} watts"> W` : `${a.watts}W`}
       ${a.hint ? `<span class="ap-hint">${a.hint}</span>` : ''}</small></div>
     <div class="stepper">
-      <button type="button" data-step="-1" aria-label="${a.name} kam">−</button>
+      <button type="button" data-step="-1" aria-label="${a.name} kam">${icon('minus')}</button>
       <output data-count="${a.id}">0</output>
-      <button type="button" data-step="1" aria-label="${a.name} zyada">+</button>
+      <button type="button" data-step="1" aria-label="${a.name} zyada">${icon('plus')}</button>
     </div>`;
   row.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
     saved.counts[a.id] = Math.max(0, Math.min(20, (saved.counts[a.id] || 0) + Number(b.dataset.step)));

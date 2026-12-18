@@ -4,6 +4,7 @@
 // and say so on the page (rough base estimate, taxes/adjustments extra).
 import { store, rs, shareCard, toast, SITE_URL } from './site.js';
 import { SLAB } from './calc.js';
+import { icon } from './icons.js';
 
 const PROT_200 = 2355;
 const UNPROT_201 = 5811;
@@ -104,7 +105,7 @@ function paintMeters() {
     el.innerHTML = `
       <div class="meter-head">
         <span class="pill">${TYPE[m.type]}</span>
-        <button class="meter-del" type="button" aria-label="Meter hatao">✕</button>
+        <button class="meter-del" type="button" aria-label="Meter hatao">${icon('x')}</button>
       </div>
       <h3 class="meter-name"></h3>
       <label class="field"><span>Is mahine ab tak units</span>
