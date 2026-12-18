@@ -52,7 +52,7 @@ export function addGali({ city, area, gali }) {
   const mine = store.get('myGalis', []);
   const id = 'my-' + slug(`${city}-${area}-${gali}`);
   if (!mine.some((m) => m.id === id)) {
-    mine.push({ id, city, area, gali, status: 'hai', since: Date.now(), reporters: 0 });
+    mine.push({ id, city, area, gali, status: 'none', since: Date.now(), reporters: 0 });
     store.set('myGalis', mine);
   }
   return id;

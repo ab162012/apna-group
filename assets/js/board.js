@@ -5,6 +5,7 @@ import { statusLine } from './galis.js';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function sinceLabel(g) {
+  if (g.status === 'none') return 'Abhi tak koi report nahi';
   const t = since(g.since);
   if (t === 'abhi abhi') return g.status === 'gayi' ? 'abhi abhi gayi' : 'abhi abhi aayi';
   return g.status === 'gayi' ? `${t} se gayi hai` : `${t} se hai`;
@@ -15,7 +16,7 @@ export function renderGaliCard(g, { compact = false, onReport } = {}) {
   el.className = `gali-card ${g.status}`;
   el.innerHTML = `
     <div class="gali-top">
-      <span class="pill pill-${g.status}">${g.status === 'gayi' ? 'Bijli gayi' : 'Bijli hai'}</span>
+      <span class="pill pill-${g.status}">${{ gayi: 'Bijli gayi', hai: 'Bijli hai', none: 'Koi report nahi' }[g.status]}</span>
       ${g.demo && !g.mine ? '<span class="demo-tag">Demo data</span>' : g.mine ? '<span class="demo-tag">Aapki report</span>' : ''}
     </div>
     <h3 class="gali-name">${esc(g.gali)}</h3>
@@ -24,10 +25,9 @@ export function renderGaliCard(g, { compact = false, onReport } = {}) {
     <p class="gali-meta">${g.reporters} ${g.reporters === 1 ? 'report' : 'reports'}</p>
     ${compact ? '' : `
     <div class="gali-actions">
-      ${g.status === 'gayi'
-        ? '<button class="btn btn-hai btn-sm" type="button" data-report="hai">Aa gayi</button>'
-        : '<button class="btn btn-gayi btn-sm" type="button" data-report="gayi">Meri gali mein bijli gayi</button>'}
-      <button class="btn btn-sm" type="button" data-share>WhatsApp</button>
+      ${g.status !== 'gayi' ? '<button class="btn btn-gayi btn-sm" type="button" data-report="gayi">Meri gali mein bijli gayi</button>' : ''}
+      ${g.status !== 'hai' ? '<button class="btn btn-hai btn-sm" type="button" data-report="hai">Aa gayi</button>' : ''}
+      ${g.status !== 'none' ? '<button class="btn btn-sm" type="button" data-share>WhatsApp</button>' : ''}
     </div>`}`;
   el.querySelectorAll('[data-report]').forEach((b) =>
     b.addEventListener('click', () => onReport && onReport(g, b.dataset.report)));

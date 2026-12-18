@@ -378,6 +378,17 @@ body.is-gayi .btn-big[aria-pressed='true'] { outline-color: var(--butter); }
 .gali-meta { font-size: .85rem; }
 .gali-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
+/* ---------- mohalla ---------- */
+.filters { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.filter-q { grid-column: 1 / -1; }
+@media (min-width: 760px) { .filters { grid-template-columns: 1fr 1fr 1.4fr; } .filter-q { grid-column: auto; } }
+.board-count { margin: 18px 0 12px; font-weight: 700; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.empty { margin-top: 12px; font-weight: 700; }
+.add-gali { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 860px) { .add-gali { grid-template-columns: 1fr 1fr; } }
+.add-form { display: grid; gap: 14px; }
+
 @media (prefers-reduced-motion: reduce) {
   .fan .blades { animation-duration: 3s; }
   * { scroll-behavior: auto !important; }
