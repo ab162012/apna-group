@@ -15,7 +15,7 @@ const DEMO = [
   { city: 'Rawalpindi', area: 'Satellite Town', gali: 'B Block, Street 1', status: 'gayi', ago: 62, reporters: 6 },
   { city: 'Faisalabad', area: 'Peoples Colony', gali: 'Gali 12', status: 'gayi', ago: 33, reporters: 8 },
   { city: 'Multan', area: 'Gulgasht', gali: 'Street 5', status: 'hai', ago: 70, reporters: 3 },
-  { city: 'Quetta', area: 'Satellite Town', gali: 'Block 4, Gali 2', status: 'gayi', ago: 55, reporters: 4 },
+  { city: 'Quetta', area: 'Jinnah Town', gali: 'Block 4, Gali 2', status: 'gayi', ago: 55, reporters: 4 },
   { city: 'Peshawar', area: 'Hayatabad', gali: 'Phase 3, Street 8', status: 'gayi', ago: 22, reporters: 5 },
 ];
 
@@ -50,13 +50,17 @@ export function report(id, status) {
 }
 
 export function addGali({ city, area, gali }) {
+  // "lahore" joins Lahore instead of making a second city
+  const same = (list, v) => list.find((x) => x.toLowerCase() === v.toLowerCase()) || v;
+  city = same(cities(), city);
+  area = same(areas(city), area);
   const mine = store.get('myGalis', []);
   const id = 'my-' + slug(`${city}-${area}-${gali}`);
   if (!mine.some((m) => m.id === id)) {
     mine.push({ id, city, area, gali, status: 'none', since: Date.now(), reporters: 0 });
     store.set('myGalis', mine);
   }
-  return id;
+  return { city, area };
 }
 
 export function cities() { return [...new Set(allGalis().map((g) => g.city))]; }

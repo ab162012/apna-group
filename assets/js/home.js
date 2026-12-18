@@ -1,5 +1,6 @@
 import { store, since, clock, setDigits, shareCard, SITE_URL } from './site.js';
 import { runIntro } from './intro.js';
+import { cityPicker } from './picker.js';
 
 runIntro(() => {});
 
@@ -47,3 +48,11 @@ function paintCard() {
 setInterval(tick, 1000);
 setInterval(paintCard, 60000);
 paint();
+
+// ---------- city, then area, then the gali board ----------
+const pick = { city: '', area: '' }, go = $('to-board');
+cityPicker($('pick'), pick, { onChange() {
+  go.hidden = !pick.area;
+  go.href = `/mohalla/?city=${encodeURIComponent(pick.city)}&area=${encodeURIComponent(pick.area)}`;
+  go.querySelector('.btn-t').textContent = `${pick.area} ki galiyan dekho`;
+} });

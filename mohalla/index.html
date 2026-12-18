@@ -17,21 +17,16 @@
     <section class="page-hero">
       <div class="wrap">
         <h1 class="headline left"><span class="accent" aria-hidden="true">gali gali</span>Mohalla Board</h1>
-        <p class="lead">Kis gali mein bijli hai, kis mein gayi — mohallay walon ki reports se. Koi official schedule nahi.</p>
-        <p class="section-intro"><span class="demo-tag">Seed list = demo data</span></p>
+        <p class="lead">Pehle city chuno, phir area, phir apni gali dekho. Status mohallay walon ki reports se.</p>
       </div>
     </section>
 
     <section class="section" id="board-top">
       <div class="wrap">
-        <form class="filters" id="filters" role="search" onsubmit="return false">
-          <label class="field"><span>City</span><select id="f-city"></select></label>
-          <label class="field"><span>Area</span><select id="f-area"></select></label>
-          <label class="field filter-q"><span>Gali dhoondo</span><input type="search" id="f-q" placeholder="e.g. Gali 4" autocomplete="off"></label>
-        </form>
-        <p class="board-count" id="board-count" aria-live="polite"></p>
-        <!-- [3D: gali houses strip — placeholder] -->
-        <div class="slot board" data-slot="3d-gali-strip" id="board"></div>
+        <div class="pick" id="pick"></div>
+        <label class="field find" id="find" hidden><span>Gali dhoondo</span><input type="search" id="f-q" placeholder="e.g. Gali 4" autocomplete="off"></label>
+        <div class="board-head"><p id="board-count" aria-live="polite"></p><span class="demo-tag" id="demo" hidden>Demo data</span></div>
+        <div class="board" id="board"></div>
         <p class="empty" id="empty" hidden>Is filter mein koi gali nahi. Neeche apni gali add karo.</p>
       </div>
     </section>
