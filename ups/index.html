@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FECE79">
-  <meta name="description" content="Apni gali ki bijli, mohallay ki zubaan se — loadshedding board, slab trap warning, UPS sizing aur solar quotes.">
+  <meta name="description" content="Pankhay, bulb, TV daalo — kitne Ah ki battery aur kitne VA ka inverter chahiye.">
   <title>UPS Calculator — BIJLI GAYI!</title>
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
@@ -14,12 +14,64 @@
     <section class="page-hero">
       <div class="wrap">
         <h1 class="headline left"><span class="accent" aria-hidden="true">kitni der</span>UPS Kitni Battery</h1>
-        <p class="lead">Apne pankhay, bulb aur TV daalo — battery ka size dekho.</p>
+        <p class="lead">Jo cheezein bijli jaane par chalani hain, woh daalo. Hum batayenge kitne Ah ki battery aur kitne VA ka inverter.</p>
       </div>
     </section>
-    <section class="section"><div class="wrap"><p class="label">Jald aa raha hai</p></div></section>
+
+    <section class="section">
+      <div class="wrap ups-grid">
+        <form class="card ups-form" id="ups-form" onsubmit="return false">
+          <p class="label">Kya chalana hai?</p>
+          <div class="appliances" id="appliances"></div>
+          <label class="field">
+            <span>Kitne ghante backup chahiye?</span>
+            <div class="units-row">
+              <input type="range" id="hours-range" min="1" max="10" step="0.5" value="3" aria-label="Ghante slider">
+              <input type="number" id="hours" min="0.5" max="24" step="0.5" value="3" inputmode="decimal" aria-label="Ghante">
+            </div>
+          </label>
+          <button class="btn btn-sm" type="button" id="example">Misaal: 2 pankhay + 4 LED + TV + laptop, 3 ghante</button>
+        </form>
+
+        <div class="ups-out" aria-live="polite">
+          <!-- [3D: UPS unit / battery — placeholder] -->
+          <div class="slot slot-ups" data-slot="3d-ups-unit">
+            <div class="battery">
+              <div class="battery-cap"></div>
+              <div class="battery-body"><div class="battery-fill" id="battery-fill"></div></div>
+              <div class="battery-label" id="battery-label">0 Ah</div>
+            </div>
+          </div>
+          <div class="card card-dark verdict">
+            <p class="label">Faisla</p>
+            <p class="verdict-big" id="verdict"></p>
+          </div>
+          <dl class="ups-stats">
+            <div><dt>Total load</dt><dd id="o-watts">0 W</dd></div>
+            <div><dt>Lead-acid battery</dt><dd id="o-lead">0 Ah</dd></div>
+            <div><dt>Lithium battery</dt><dd id="o-lith">0 Ah</dd></div>
+            <div><dt>Inverter</dt><dd id="o-va">0 VA</dd></div>
+          </dl>
+          <details class="how">
+            <summary>Hisaab kaise lagaya?</summary>
+            <p>Battery Ah = watts × ghante ÷ 12V ÷ usable depth ÷ inverter efficiency.</p>
+            <p>Lead-acid: usable depth 50%, efficiency 85%. Lithium: usable 80–90%.</p>
+            <p>Inverter: watts ÷ 0.8 power factor + 25% gunjaish, qareebi aam size. Fridge chalu hote waqt zyada current kheenchta hai, is liye gunjaish rakhi hai.</p>
+            <p>Watts: ceiling fan 75W, LED 12W, fridge 150W (running), LED TV 50–120W, router 20W, 1-ton inverter AC 900W. Laptop ka watt apne charger pe dekh kar daalo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-garnet cta">
+      <div class="wrap">
+        <h2 class="headline left"><span class="accent" aria-hidden="true">sahi size</span>UPS ka Quote</h2>
+        <p style="margin:12px 0 20px">Size pata chal gaya? Quote request bhejein, companies aap se rabta karengi.</p>
+        <a class="btn btn-dark" href="/quote/?interest=ups" id="ups-cta">UPS / solar quote lo</a>
+      </div>
+    </section>
   </main>
   <footer data-site-footer></footer>
-  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/ups.js"></script>
 </body>
 </html>
