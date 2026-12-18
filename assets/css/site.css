@@ -462,6 +462,28 @@ body.is-gayi .btn-big[aria-pressed='true'] { outline-color: var(--butter); }
 .how summary { cursor: pointer; font-weight: 700; }
 .how p { margin-top: 8px; font-size: .95rem; }
 
+/* ---------- quote ---------- */
+.quote-grid { display: grid; gap: 22px; align-items: start; }
+@media (min-width: 860px) { .quote-grid { grid-template-columns: 1.3fr 1fr; } }
+.quote-form { display: grid; gap: 16px; }
+.quote-side { display: grid; gap: 18px; }
+.done h2 { margin: 6px 0 10px; color: var(--butter); }
+.done .btn { margin-top: 14px; }
+.how-quote ol { margin: 10px 0 0 1.3em; display: grid; gap: 6px; }
+
+/* ---------- tips ---------- */
+.tip-card { display: grid; gap: 10px; align-content: start; position: relative; padding-top: 26px; }
+.tip-num { font-size: 3rem; font-weight: 900; line-height: .8; color: var(--garnet); }
+.tip-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+.tip-card .btn { justify-self: start; }
+
+/* ---------- about ---------- */
+.faq { display: grid; gap: 12px; margin-top: 24px; }
+.faq details { border: 3px solid var(--butter); border-radius: var(--radius); padding: 16px 18px; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; }
+.faq details[open] summary { color: var(--goldfinch); }
+.faq p { margin-top: 10px; }
+
 @media (prefers-reduced-motion: reduce) {
   .fan .blades { animation-duration: 3s; }
   * { scroll-behavior: auto !important; }
