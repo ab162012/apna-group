@@ -1,14 +1,14 @@
-# Font slot
+# Font: Ricotta
 
-The game uses one font: the chunky sans from the "summer / FRESH" font-duo
-reference (the face that writes **FAMILY** and **RICOTTA**).
+The whole site uses one font family, named `Ricotta` in the CSS: the chunky
+playful sans from the reference image (the RICOTTA lettering).
 
-Drop the font file here with one of these names and it is picked up
-automatically (see `@font-face` in `css/style.css`):
+Drop the file here under one of these names and every page picks it up
+(see `@font-face` at the top of `assets/css/site.css`):
 
-- `bijli-sans.woff2` (best)
-- `bijli-sans.woff`
-- `bijli-sans.otf`
-- `bijli-sans.ttf`
+- `ricotta.woff2` (best)
+- `ricotta.woff`
+- `ricotta.otf`
+- `ricotta.ttf`
 
-Check the font's licence allows use in a public web game before committing it.
+Check the licence allows use on a public website before committing it.

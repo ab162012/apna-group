@@ -1,164 +1,224 @@
-# BIJLI GAYI! — Mohalla Bachao
-## Banao Express build file
+# BIJLI GAYI! — Website Build Prompt
+## Banao Express
 
 > Use only the colours and fonts I gave you. Do not invent branding.
+> This is a proper WEBSITE, not a game. Realistic, useful, paying.
 
 ---
 
-## 1. Git — proof we started in the window
+## Basic structure first
 
-Yes, commits are the justification. Rules: new **public** repository, commit as you go, judges read the history to check the app was built inside Thu 17 Dec 22:00 → Sun 20 Dec 22:00. Daily clips are the second proof.
-
-Do this first, before building anything:
-
-1. Create new public repo: `bijli-gayi`
-2. First commit immediately: this file as `README.md` + empty app skeleton
-   - Commit message: `start: bijli gayi structure`
-3. Deploy skeleton live (Vercel/Netlify) from that repo — live link exists tonight
-4. Commit every working step, small and often. Never one giant final commit.
-   - `scene: mohalla houses + battery bar`
-   - `loop: demands pop, tap to power, drain`
-   - `end: score screen + share`
-   - `polish: characters, dialogue, daily seed`
-5. Save draft on Banao dashboard tonight: name + one line + live link.
-   A complete saved draft auto-submits at deadline if anything goes wrong.
-6. Day 1 clip before Fri 22:00, Day 2 Sat 22:00, Day 3 Sun 22:00.
-   20–30 seconds each, unlisted YouTube.
-
----
-
-## 2. The game
-
-**One line:** One battery. Twelve houses. Ninety seconds. Mohalla bachao.
-
-Loadshedding hits at 8pm. One UPS battery. Twelve houses start demanding power. Tap houses to power them, battery drains, demands lose patience, mohalla mood drops. Survive 90 seconds till bijli returns.
-
-### Flow
+Build basic structure only first, all pages as empty shells with
+header, footer and navigation working. Then fill page by page.
+Commit after structure, commit after each page.
 
 ```
-START SCREEN
-  title / one-line how to play / Play / Daily Mohalla
-      |
-      v
-BIJLI GAYI MOMENT
-  lights cut, fans stop, battery bar appears
-      |
-      v
-GAME SCREEN (90 seconds)
-  top bar: battery | timer | mohalla mood | score
-  scene: 12 houses, demand bubbles pop on houses
-  tap house -> window lights, demand satisfied, battery drains faster
-  ignore demand -> patience ring empties -> red -> mood drops, funny line
-  demands ramp every 15 seconds
-      |
-      v
-BIJLI AA GAYI (timer ends)
-      |
-      v
-END SCREEN
-  score | houses saved | battery left
-  one real bijli-saving tip
-  WhatsApp share (emoji grid) | Play Again | Daily Mohalla
+Header (all pages): BIJLI GAYI! | Mohalla | Slab | UPS | Tips | [Quote]
+Home /            hero + status buttons + board preview + tool cards
+Mohalla /mohalla  gali board + report + timers + share
+Slab /slab        calculator + meter watchlist
+UPS /ups          battery calculator
+Quote /quote      solar/UPS lead form
+Tips /tips        tip cards + share
+About /about      how it works + FAQ
+Footer (all pages): pages + honest-data note
+404               fan stopped, home button
 ```
 
-### Demands (characters)
+## Font — Ricotta only
 
-| House | Demand | Line |
+- Font family name in code: **"Ricotta" only**. Not Johnson.
+  One family everywhere, no second font family.
+- Style from my reference image: chunky playful bold sans for
+  headings (the RICOTTA lettering), script accent word overlapping
+  the heading in Goldfinch, small caps labels.
+- Body text same family, regular weight, readable size.
+  Headings huge and tight. No other fonts, no default system look.
+
+## Colours — only these five
+
+| Name | Hex | Use |
 |---|---|---|
-| Ammi | Fridge | "Doodh kharab ho jayega!" |
-| Baby | Fan | "Bacha ro raha hai!" |
-| Student | Wi-Fi | "Exam hai kal!" |
-| Match wale | TV | "Last over hai!" |
-| Dadi | Dawai fridge | "Dawai garam ho jayegi" |
-| Gamer | PC | "Ranked match hai!" |
-| Dulhan | Makeup light | "Baraat aanay wali hai!" |
-| Tailor | Machine | "Suit kal dena hai!" |
+| **Butter** | `#FECE79` | **MAIN colour. Light background of the site.** |
+| Bistre | `#210100` | Dark contrast: text, headings, dark sections, footer |
+| Goldfinch | `#E6A341` | Accent: script words, highlights, bijli/hai states |
+| Indian Red | `#B14A36` | Warning: bijli gayi state, slab danger |
+| Garnet | `#8C0902` | Strong dark red: primary buttons, danger, footer band |
 
-### Tuning rules
-
-- Ramp, don't spike: 0–20s fans/lights only, fridge/Wi-Fi at 30s, match TV + baby clash at 60s, final surge last 15s
-- Failure cheap and funny: ignored house loses mood points + shouts a line, never game-over before 90s
-- Instant feedback: tap = window lights + sound tick + battery visibly dips, same frame
-- Battery drain scales with number of powered houses
-
-### Daily seed + share
-
-Same demand order for everyone that day. End screen share text:
-
-```
-BIJLI GAYI! ⚡ [date] — Mohalla #[seed]
-Score: [score] | Battery bachi: [%] 🔋
-[emoji grid of 12 houses: 🟩 saved 🟨 struggled ⬛ dark]
-Tumhara mohalla bach sakta hai? [link]
-```
+Light/dark contrast rule, always:
+- Light Butter background -> Bistre dark text. Never light text on Butter.
+- Dark Bistre/Garnet section -> Butter light text. Never dark text on dark.
+- Goldfinch is accent only, never body text on Butter (too low contrast).
+- Indian Red / Garnet for gayi/danger, Goldfinch for hai/positive.
+- No other colours. No blue, no green, no purple, no gradients.
 
 ---
 
-## 3. Initial structure (build in this order)
+## What it is
 
-1. **Start screen** — title, how to play, Play, Daily Mohalla
-2. **Game screen** — top bar + 12-house scene + demand bubbles
-3. **Demand system** — pop, patience ring, tap to power, drain, mood
-4. **Round flow** — 90s timer, ramp, bijli returns
-5. **End screen** — score, tip, share, play again
-6. **Daily seed** — seeded demand order + emoji-grid share
+**One line:** Apni gali ki bijli, mohallay ki zubaan se.
 
-Mobile-first, big tap targets, smooth animations, no login, no backend.
-Structure and core loop first, polish after.
+A loadshedding website for Pakistani homes. People report "bijli gayi /
+aa gayi" for their gali, see their mohalla board, check how close they
+are to the expensive slab, size their UPS battery, and request a
+solar/UPS quote. Family WhatsApp forwarding is the growth loop.
+
+Realistic rules:
+- NO fake loadshedding schedule. Status comes from user reports only.
+  Demo/seed data must be labelled "demo data" on screen.
+- NO invented tariff numbers. Use only the slab facts in this file,
+  labelled "base rate, taxes/adjustments extra".
+- No login. No backend needed for v1. localStorage for user data.
+- Mobile-first. Most users open from a WhatsApp forward on a phone.
 
 ---
 
-## 4. 3D placeholders
+## Pages (all of them, build in this order)
+
+### 1. Home `/`
+- Hero: big animated fan — bijli hai toh ghoomta hai, gayi toh ruk
+  jata hai, screen dims. `[3D: hero fan / mohalla scene — placeholder]`
+- Live status strip: "Aapki gali mein bijli hai ya gayi?"
+  Two big buttons: **Bijli Gayi** / **Aa Gayi**
+- On tap: status changes, UPS timer starts, share card generated
+- Mohalla board preview: gali list with hai/gayi status + time since
+- Three tool cards: Slab Bachao / UPS Kitni Battery / Solar Quote
+- One real tip of the day (rotate from tips list below)
+- WhatsApp share button everywhere it makes sense
+
+### 2. Mohalla Board `/mohalla`
+- Search/select city + area + gali (seed list, labelled demo data)
+- Each gali card: status hai/gayi, last reported time, reporter count
+- "Meri gali mein bijli gayi" report button per gali
+- Timer: "40 minute se gayi hai" counting live
+- Share this gali's status to WhatsApp as a card
+- Add-my-gali form (name + area), saved locally
+
+### 3. Slab Bachao `/slab`
+The money page. 201st unit is the trap.
+- Input: units used this month (slider + number), last 6 months
+  protected status yes/no
+- Output: estimated base bill, protected vs unprotected comparison,
+  "aap kitni units door hain mehngay slab se" warning bar
+- Facts used (only these, labelled base rate):
+  - Protected = 200 units or less in each of last 6 months
+  - Protected pays slab-by-slab; unprotected pays slab rate on all units
+  - 200 units protected ≈ Rs 2,355 base
+  - 201 units unprotected ≈ Rs 5,811 base
+  - Line on page: "201st unit sab se mehngi unit hai."
+- Meter watchlist: ghar + dukaan + kirayedaar meters, warning before
+  crossing slab, saved in localStorage. This is the monthly habit.
+- CTA at bottom: solar/UPS quote
+
+### 4. UPS Calculator `/ups`
+- Inputs: fans, lights, TV, fridge, router, laptop (counts),
+  backup hours wanted
+- Appliance watts (use only these): ceiling fan 75W, LED 12W,
+  fridge 150W running, LED TV 50–120W, router 20W, 1-ton inverter
+  AC 900W
+- Formula: battery Ah = watts x hours / 12V / usable depth /
+  inverter efficiency. Lead-acid usable depth 50%, efficiency 85%.
+  Lithium usable 80–90%.
+- Output: total watts, battery Ah needed, inverter VA suggestion,
+  plain-language verdict: "Ek 180–200Ah battery + 1,000VA inverter"
+- Worked example check: 2 fans + 4 LEDs + TV + laptop ≈ 300W,
+  3 hours ≈ 176Ah lead-acid
+- CTA: UPS/solar quote form
+- `[3D: UPS unit / battery — placeholder]`
+
+### 5. Solar / UPS Quote `/quote`
+The paying page. Lead-gen, not fake checkout.
+- Form: name, city, phone/WhatsApp, monthly bill range,
+  interest: solar / UPS / battery, message optional
+- Submit opens WhatsApp with prefilled message (no backend v1),
+  and shows confirmation state
+- Honest copy: "Quote request bhejein, companies aap se rabta
+  karengi." No guaranteed prices, no fake discounts.
+- Why-pay note for judges is in submission copy, not on the page
+
+### 6. Tips / Bijli Bachao `/tips`
+- Tip cards, real only:
+  - AC 26°C not 22°C; each degree lower ≈ 6% more consumption
+  - DC inverter fan 30–35W vs old fan 75–100W
+  - 12W LED replaces 100W bulb
+  - Stay at/under 200 units to keep protected status
+  - Inverter AC uses 30–50% less than old non-inverter
+- Each card: share to WhatsApp button
+
+### 7. Share Card (component, used everywhere)
+- Generated card: gali name, status, time, "hamari gali mein bijli
+  gayi, 40 minute hue", site link
+- Copy text + WhatsApp share
+- Slab version: "Main 201 wali trap se bach gaya" style result card
+
+### 8. About / How it works `/about`
+- What it is, status from mohalla reports not official schedule,
+  demo data labelled, who made it, Banao Express build note
+- FAQ: schedule kahan se aata hai? bill estimate exact hai?
+  (No — base rate, taxes/adjustments extra.) quote kaise kaam karta hai?
+
+### Global
+- Header: logo/name, nav (Mohalla, Slab, UPS, Tips), Quote button
+- Footer: pages, honest-data note, made for Banao Express
+- 404 page with fan stopped + "Yahan bhi bijli gayi" + home button
+
+---
+
+## 3D placeholders
 
 > Placeholders only. I will tell you the 3D flow proper later.
-> Do not build final 3D yet — reserve the slots so nothing breaks.
+> Reserve named slots with fixed size; layout must not break on swap.
 
 | Slot | Placeholder now | 3D later |
 |---|---|---|
-| `[3D: mohalla scene]` | Flat houses grid | [to be told] |
-| `[3D: hero house / UPS unit]` | Flat icon + battery bar | [to be told] |
-| `[3D: character pop-ins]` | Icon + speech bubble | [to be told] |
-| `[3D: bijli return moment]` | Lights-on flash | [to be told] |
-| `[3D: end screen trophy/battery]` | Flat score card | [to be told] |
-
-Rules for placeholders:
-- Every 3D slot is a named component/container with fixed size
-- Game logic must not depend on the 3D layer
-- Swapping placeholder -> 3D must not change layout or flow
+| `[3D: hero fan / mohalla]` | Animated fan, dims on gayi | [to be told] |
+| `[3D: UPS unit]` | Flat battery graphic + bar | [to be told] |
+| `[3D: gali houses strip]` | Flat house cards | [to be told] |
+| `[3D: share card art]` | Flat card design | [to be told] |
 
 ---
 
-## 5. Money (who would pay)
+## Git + proof (do first)
 
-Solar/UPS referral and lead-gen. Published programs pay ~1% of system
-value for a referred solar client; one 5kW system is Rs 5–10 lakh, so
-one closed referral is worth thousands. End screen turns players into
-quote requests when loadshedding anger peaks. Daraz affiliate for
-small energy products is the secondary stream. Claim the mechanism
-only, no invented income numbers.
+1. New **public** repo `bijli-gayi` — private does not work, judges
+   read commit history to verify the 72-hour build
+2. First commit now: this file as README + site skeleton
+   `start: bijli gayi website structure`
+3. Deploy live tonight (Vercel), even half-built
+4. Small commits per page/step, never one giant final commit:
+   `home: fan hero + status buttons`, `mohalla: board + report`,
+   `slab: calculator + watchlist`, `ups: battery calculator`,
+   `quote: lead form`, `tips + share cards`
+5. Banao dashboard draft tonight: name + one line + live link
+6. Daily clips 20–30s before 22:00 Fri/Sat/Sun, unlisted YouTube
+7. Final screenshot Sunday: landscape 1600x1000, home hero at top
 
-End-screen tip example (real): "201st unit sab se mehngi unit hai" —
-200 units protected ≈ Rs 2,355 base, 201 unprotected ≈ Rs 5,811 base.
-Label: base rate, taxes/adjustments extra.
+## Timeline
 
----
+- **Fri night:** repo, deploy, Home + Mohalla Board working, draft
+  saved, Day 1 clip
+- **Saturday:** Slab, UPS, Quote, Tips, share cards, Day 2 clip
+- **Sunday:** polish, about/FAQ, screenshot, demo video,
+  submit 21:00 (deadline 22:00), Day 3 clip, link up till
+  Tue 22 Dec results
 
-## 6. Timeline
+## Money (who would pay)
 
-- **Fri night:** repo + first commit + deploy skeleton + core loop +
-  dashboard draft saved + Day 1 clip before 22:00
-- **Saturday:** characters, dialogue, events, daily seed, share card,
-  sound, Day 2 clip
-- **Sunday:** balance, screenshot 1600x1000, demo video, submit 21:00
-  (deadline 22:00), Day 3 clip, link stays up till Tue 22 Dec results
+Solar/UPS referral + lead-gen. Published programs pay ~1% of system
+value for a referred solar client; one 5kW system Rs 5–10 lakh, one
+closed referral ≈ Rs 5,000–10,000. Solar affiliate tiers 3–7%
+published by some companies. Daraz affiliate small extra. Claim
+mechanism only, no invented income. Payout likely needs
+parent/guardian as named affiliate (CNIC/bank).
 
-## 7. Submission copy
+## Submission copy
 
-- **Name:** BIJLI GAYI! — Mohalla Bachao
-- **One line:** One battery. Twelve houses. Ninety seconds. Mohalla bachao.
+- **Name:** BIJLI GAYI!
+- **One line:** Apni gali ki bijli, mohallay ki zubaan se — loadshedding
+  board, slab trap warning, UPS sizing and solar quotes for Pakistani homes.
 - **Who would pay:** Solar and UPS companies already pay for exactly
   this audience: published referral programs pay 1% of system value
   for a referred solar client, and solar affiliate tiers run 3–7% —
   one 5kW system is Rs 5–10 lakh, so one closed referral is worth
-  thousands, not clicks. BIJLI GAYI's end screen turns players into
-  quote requests at the moment loadshedding anger peaks.
+  thousands, not clicks. BIJLI GAYI turns loadshedding anger into
+  quote requests.
