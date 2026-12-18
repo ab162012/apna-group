@@ -9,20 +9,7 @@ export const SITE_URL = location.origin;
 /** Inside of an Arrow Fill Button: label + circle with the arrow (two, so one slides out as the next slides in). */
 export const btnInner = (label) => `<span class="btn-t">${label}</span><i class="btn-c" aria-hidden="true">${icon('arrow')}${icon('arrow')}</i>`;
 
-const NAV = [
-  ['Main menu', [
-    { href: '/', label: 'Home', ico: 'home' },
-    { href: '/mohalla/', label: 'Mohalla', ico: 'map', sub: [['#board-top', 'Gali board'], ['#add', 'Gali add karo']] },
-  ]],
-  ['Hisaab', [
-    { href: '/slab/', label: 'Slab', ico: 'gauge', sub: [['#calc', 'Calculator'], ['#compare', '200 vs 201'], ['#watchlist', 'Meter watchlist']] },
-    { href: '/ups/', label: 'UPS', ico: 'battery' },
-  ]],
-  ['Aur', [
-    { href: '/tips/', label: 'Tips', ico: 'bulb' },
-    { href: '/about/', label: 'About', ico: 'info' },
-  ]],
-];
+const NAV = [['/', 'Home'], ['/mohalla/', 'Mohalla'], ['/slab/', 'Slab'], ['/ups/', 'UPS'], ['/tips/', 'Tips'], ['/about/', 'About']];
 
 function currentPath() {
   const p = location.pathname.replace(/index\.html$/, '');
@@ -32,48 +19,19 @@ function currentPath() {
 function renderHeader() {
   const el = document.querySelector('[data-site-header]');
   if (!el) return;
-  const here = currentPath(), html = document.documentElement;
+  const here = currentPath();
   const cur = (href) => (here === href ? ' aria-current="page"' : '');
-  const item = (n) => {
-    const open = n.sub && here === n.href;
-    return `<li class="side-item${open ? ' open' : ''}">
-      <div class="side-row"><a href="${n.href}" data-tip="${n.label}"${cur(n.href)}>${icon(n.ico)}<span>${n.label}</span></a>
-      ${n.sub ? `<button class="side-chev" type="button" aria-expanded="${!!open}" aria-label="${n.label} ke hissay">${icon('chev')}</button>` : ''}</div>
-      ${n.sub ? `<ul class="side-sub">${n.sub.map(([h, l]) => `<li><a href="${n.href}${h}"><span>${l}</span></a></li>`).join('')}</ul>` : ''}
-    </li>`;
-  };
-  const logo = `<a class="logo" href="/" aria-label="Bijli Gayi! home"><i class="logo-mark">${icon('zap', 24)}</i><span class="logo-text">Bijli <b>Gayi!</b></span></a>`;
-  el.className = 'site-header';
-  el.innerHTML = `
-    <div class="topbar">${logo}
-      <a class="btn btn-primary" href="/quote/"${cur('/quote/')}>${btnInner('Quote')}</a>
-      <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Menu">${icon('menu', 24)}</button>
-    </div>
-    <div class="scrim" data-close></div>
-    <aside class="sidebar" id="sidebar">
-      <div class="side-head">${logo}
-        <button class="icon-btn side-fold" type="button" data-rail aria-label="Sidebar chhota ya bara karo">${icon('panel', 24)}</button>
-        <button class="icon-btn side-x" type="button" data-close aria-label="Menu band karo">${icon('x', 24)}</button>
-      </div>
-      <nav aria-label="Main">${NAV.map(([t, l]) => `<p class="side-title">${t}</p><ul>${l.map(item).join('')}</ul>`).join('')}</nav>
-      <a class="btn btn-primary side-quote" href="/quote/" data-tip="Quote"${cur('/quote/')}>${btnInner('Solar / UPS quote')}</a>
-    </aside>`;
-
+  el.innerHTML = `<div class="wrap bar">
+    <a class="logo" href="/" aria-label="Bijli Gayi! home">${icon('zap', 24)}<span>Bijli <b>Gayi!</b></span></a>
+    <nav class="nav" id="nav" aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}"${cur(h)}>${l}</a>`).join('')}</nav>
+    <a class="btn btn-primary" href="/quote/"${cur('/quote/')}>${btnInner('Quote')}</a>
+    <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu', 24)}${icon('x', 24)}</button>
+  </div>`;
   const menu = el.querySelector('[data-menu]');
-  const drawer = (open) => {
-    html.classList.toggle('drawer', open);
-    menu.setAttribute('aria-expanded', String(open));
-    if (open) el.querySelector('.sidebar a').focus({ preventScroll: true });
-  };
-  menu.addEventListener('click', () => drawer(true));
-  el.querySelectorAll('[data-close], .sidebar a').forEach((b) => b.addEventListener('click', () => drawer(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && html.classList.contains('drawer')) { drawer(false); menu.focus(); } });
-  el.querySelector('[data-rail]').addEventListener('click', () => {
-    try { localStorage.setItem('bijli:rail', html.classList.toggle('rail') ? '1' : '0'); } catch { /* storage blocked */ }
-  });
-  el.querySelectorAll('.side-chev').forEach((b) => b.addEventListener('click', () => {
-    b.setAttribute('aria-expanded', String(b.closest('.side-item').classList.toggle('open')));
-  }));
+  const show = (open) => { el.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => show(!el.classList.contains('open')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('open')) { show(false); menu.focus(); } });
+  document.addEventListener('click', (e) => { if (!el.contains(e.target)) show(false); });
 }
 
 // Our own little backup unit, fanned out behind the footer panel.
