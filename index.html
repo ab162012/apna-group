@@ -9,99 +9,140 @@
   <meta property="og:description" content="Gali ka status, 201 unit ka trap, UPS battery size aur solar quote — ek jagah.">
   <title>BIJLI GAYI! — Apni gali ki bijli</title>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    (function (h) {
+      try { if (localStorage.getItem('bijli:rail') === '1') h.classList.add('rail'); } catch (e) {}
+      // Paper-plane first screen: on arrival and on reload, not when coming back from another page of the site.
+      var nav = performance.getEntriesByType('navigation')[0], inside = document.referrer.indexOf(location.origin + '/') === 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) return;
+      if (!inside || (nav && nav.type === 'reload')) {
+        h.classList.add('intro');
+        setTimeout(function () { h.classList.remove('intro'); }, 6000); // never trap anyone here
+      }
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- FIRST SCREEN: only the plane and its trail -->
+  <div id="intro" aria-hidden="true">
+    <svg viewBox="0 0 400 225">
+      <defs><mask id="intro-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="325"><path id="intro-reveal" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
+      <path id="intro-path" class="trail" mask="url(#intro-mask)" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/>
+      <g id="intro-plane" style="opacity:0"><path d="M30 0L-22-19-9-1z" fill="#8C0902"/><path d="M30 0L-9-1-13 17-2 8z" fill="#B14A36"/><path d="M30 0L-2 8 9 19z" fill="#8C0902"/></g>
+    </svg>
+  </div>
+
   <header data-site-header></header>
   <main>
 
-    <!-- HERO -->
+    <!-- HERO: the sticker flood is decoration only, the two buttons are the action -->
     <section class="hero" id="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="label hero-kicker" id="hero-kicker">Abhi: bijli hai</p>
-          <h1 class="headline left hero-title"><span class="accent" aria-hidden="true">apni gali ki</span>Bijli Gayi!</h1>
-          <p class="lead">Apni gali ki bijli, mohallay ki zubaan se. Report karo, mohalla board dekho, 201 unit ka trap pakro, aur UPS ka sahi size jaano.</p>
+      <div class="hero-copy">
+        <h1 class="hero-title">Bijli <span id="hero-word">Gayi?</span></h1>
+        <p class="lead" id="hero-lead">Apni gali ki bijli, mohallay ki zubaan se.</p>
+        <div class="hero-act">
+          <button class="btn btn-gayi btn-big" type="button" id="btn-gayi" aria-pressed="false">Bijli gayi</button>
+          <button class="btn btn-hai btn-big" type="button" id="btn-hai" aria-pressed="false">Aa gayi</button>
         </div>
-        <!-- [3D: hero fan / mohalla scene — placeholder] -->
-        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
       </div>
+      <div class="flood" id="flood"></div>
     </section>
 
-    <!-- STATUS STRIP -->
-    <section class="status-strip" id="status">
-      <div class="wrap">
-        <h2 class="status-q">Aapki gali mein bijli <span>hai</span> ya <span>gayi?</span></h2>
-        <div class="status-btns">
-          <button class="btn btn-gayi btn-big" type="button" id="btn-gayi">Bijli Gayi</button>
-          <button class="btn btn-hai btn-big" type="button" id="btn-hai">Aa Gayi</button>
-        </div>
-        <label class="field gali-name">
-          <span>Gali ka naam (share card ke liye, optional)</span>
-          <input type="text" id="my-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" autocomplete="off">
-        </label>
-        <div class="status-out" id="status-out" hidden>
-          <div class="ups-timer">
-            <p class="label" id="timer-label">UPS pe chal raha hai</p>
-            <p class="timer" id="timer">00:00</p>
-            <p class="small" id="timer-note"></p>
-          </div>
+    <!-- MERI GALI -->
+    <section class="section mine" id="meri-gali">
+      <div class="wrap mine-grid">
+        <!-- [3D: hero fan / mohalla scene — placeholder] -->
+        <div class="slot slot-hero-fan" data-slot="3d-hero-fan" id="hero-fan"></div>
+        <div class="mine-body">
+          <h2 id="mine-title">Aapki gali mein bijli hai ya gayi?</h2>
+          <p class="timer" id="timer" hidden>00:00</p>
+          <p id="timer-note">Upar button dabao: timer shuru hoga aur family group ke liye card ban jayega.</p>
+          <label class="field gali-field">
+            <span>Gali ka naam (card pe aayega)</span>
+            <input type="text" id="my-gali" maxlength="60" placeholder="e.g. Block G, Gali 4" autocomplete="off">
+          </label>
           <div id="status-card"></div>
         </div>
       </div>
     </section>
 
-    <!-- BOARD PREVIEW -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="headline left"><span class="accent" aria-hidden="true">gali gali</span>Mohalla Board</h2>
-          <span class="demo-tag">Demo data</span>
-        </div>
-        <p class="board-note">Status sirf logon ki reports se. Koi official schedule nahi.</p>
-        <!-- [3D: gali houses strip — placeholder] -->
-        <div class="slot board-preview" data-slot="3d-gali-strip" id="board-preview"></div>
-        <a class="btn" href="/mohalla/">Poora board dekho</a>
+    <!-- GLOBE -->
+    <section class="globe section-dark" id="pakistan">
+      <div class="globe-head">
+        <h2>Pakistan mein kahan gayi?</h2>
+        <p>Sheher ke dot pe click karo aur wahan ki galiyan dekho. <span class="demo-tag">Demo data</span></p>
       </div>
-    </section>
-
-    <!-- TOOLS -->
-    <section class="section section-dark">
-      <div class="wrap">
-        <h2 class="headline left"><span class="accent" aria-hidden="true">kaam ke</span>Tools</h2>
-        <div class="grid grid-3 tools">
-          <a class="tool-card" href="/slab/">
-            <span class="label">Slab Bachao</span>
-            <h3>201 ka trap</h3>
-            <p>Dekho mehngay slab se kitni units door ho. 201st unit sab se mehngi unit hai.</p>
-            <span class="tool-go">Check karo →</span>
-          </a>
-          <a class="tool-card" href="/ups/">
-            <span class="label">UPS Kitni Battery</span>
-            <h3>Battery size</h3>
-            <p>Pankhay, bulb, TV daalo — kitne Ah ki battery aur kitne VA ka inverter.</p>
-            <span class="tool-go">Hisaab lagao →</span>
-          </a>
-          <a class="tool-card" href="/quote/">
-            <span class="label">Solar Quote</span>
-            <h3>Quote lo</h3>
-            <p>Quote request bhejein, companies aap se rabta karengi.</p>
-            <span class="tool-go">Request bhejo →</span>
-          </a>
+      <div class="globe-grid">
+        <div class="globe-stage">
+          <canvas class="globe-gl" aria-hidden="true"></canvas>
+          <canvas class="globe-over" aria-hidden="true"></canvas>
+          <div class="cities cities-l"></div>
+          <div class="cities cities-r"></div>
+        </div>
+        <div class="globe-panel" aria-live="polite">
+          <h3></h3>
+          <p class="panel-count"></p>
+          <div class="panel-list"></div>
+          <a class="btn btn-hai" href="/mohalla/">Board kholo</a>
         </div>
       </div>
+      <p class="globe-key"><span><i class="dot-gayi"></i>Bijli gayi</span><span><i class="dot-hai"></i>Bijli hai</span></p>
     </section>
 
-    <!-- TIP OF THE DAY -->
+    <!-- TOOLS: every tile works right here -->
     <section class="section">
       <div class="wrap">
-        <div class="tip-day card">
-          <p class="label">Aaj ki tip</p>
-          <h3 id="tip-title"></h3>
-          <p id="tip-body"></p>
-          <div class="row">
-            <button class="btn btn-primary btn-sm" type="button" id="tip-share">WhatsApp pe bhejo</button>
-            <a class="btn btn-sm" href="/tips/">Aur tips</a>
+        <h2>Yahin check karo</h2>
+        <div class="bento">
+
+          <div class="tile">
+            <label class="find"><span class="sr">Gali dhoondo</span><input type="search" id="t-q" value="Gali" autocomplete="off" placeholder="Gali ya area likho"></label>
+            <div class="find-list" id="t-list" aria-live="polite"></div>
+            <a class="tile-go" href="/mohalla/">Mohalla board</a>
           </div>
+
+          <div class="tile">
+            <div class="mini">
+              <p class="mini-q">Is mahine kitni units?</p>
+              <div class="dial" id="t-dial" aria-hidden="true"></div>
+              <input type="range" id="t-units" min="100" max="250" value="185" aria-label="Units">
+              <p class="mini-a" id="t-slab" aria-live="polite"></p>
+            </div>
+            <a class="tile-go" href="/slab/">Slab Bachao</a>
+          </div>
+
+          <div class="tile">
+            <div class="mini">
+              <p class="mini-q">3 ghante kya chalana hai?</p>
+              <div class="chips" id="t-ups"></div>
+              <p class="mini-a"><b id="t-ah"></b> <span>lead-acid battery</span></p>
+            </div>
+            <a class="tile-go" href="/ups/">UPS calculator</a>
+          </div>
+
+          <div class="tile">
+            <div class="mini" id="t-meters"></div>
+            <a class="tile-go" href="/slab/#watchlist">Meter watchlist</a>
+          </div>
+
+          <div class="tile">
+            <div class="mini">
+              <label class="switch"><span>DC inverter pankha</span><input type="checkbox" role="switch" id="t-fan" checked></label>
+              <p class="watts" id="t-watts" aria-live="polite"></p>
+              <p id="t-fan-note"></p>
+            </div>
+            <a class="tile-go" href="/tips/">Bijli bachao tips</a>
+          </div>
+
+          <div class="tile">
+            <div class="mini">
+              <p class="mini-q">Kis ka quote chahiye?</p>
+              <div class="compose" id="t-msg"></div>
+              <div class="chips" id="t-quote"></div>
+            </div>
+            <a class="tile-go" id="t-quote-go" href="/quote/">Solar / UPS quote</a>
+          </div>
+
         </div>
       </div>
     </section>
