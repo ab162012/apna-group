@@ -7,6 +7,9 @@ const fCity = $('f-city'), fArea = $('f-area'), fQ = $('f-q');
 
 const filt = store.get('boardFilter', { city: '', area: '' });
 
+const asked = new URLSearchParams(location.search).get('city');
+if (asked) { filt.city = asked; filt.area = ''; }
+
 function options(sel, values, all, current) {
   sel.innerHTML = `<option value="">${all}</option>` +
     values.map((v) => `<option${v === current ? ' selected' : ''}></option>`).join('');

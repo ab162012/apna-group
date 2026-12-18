@@ -15,6 +15,7 @@ const DEMO = [
   { city: 'Rawalpindi', area: 'Satellite Town', gali: 'B Block, Street 1', status: 'gayi', ago: 62, reporters: 6 },
   { city: 'Faisalabad', area: 'Peoples Colony', gali: 'Gali 12', status: 'gayi', ago: 33, reporters: 8 },
   { city: 'Multan', area: 'Gulgasht', gali: 'Street 5', status: 'hai', ago: 70, reporters: 3 },
+  { city: 'Quetta', area: 'Satellite Town', gali: 'Block 4, Gali 2', status: 'gayi', ago: 55, reporters: 4 },
   { city: 'Peshawar', area: 'Hayatabad', gali: 'Phase 3, Street 8', status: 'gayi', ago: 22, reporters: 5 },
 ];
 
