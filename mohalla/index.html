@@ -7,6 +7,7 @@
   <meta name="description" content="Kis gali mein bijli hai, kis mein gayi — mohallay walon ki reports se.">
   <title>Mohalla Board — BIJLI GAYI!</title>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try{if(localStorage.getItem('bijli:rail')==='1')document.documentElement.classList.add('rail')}catch(e){}</script>
 </head>
 <body>
   <header data-site-header></header>
@@ -19,7 +20,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="board-top">
       <div class="wrap">
         <form class="filters" id="filters" role="search" onsubmit="return false">
           <label class="field"><span>City</span><select id="f-city"></select></label>
@@ -33,7 +34,7 @@
       </div>
     </section>
 
-    <section class="section section-dark">
+    <section class="section section-dark" id="add">
       <div class="wrap add-gali">
         <div>
           <h2 class="headline left"><span class="accent" aria-hidden="true">apni</span>Gali Add Karo</h2>

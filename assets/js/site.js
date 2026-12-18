@@ -1,13 +1,24 @@
 // BIJLI GAYI! — shared header, footer and helpers (share card, storage, timers).
 
+import { icon } from './icons.js';
+import { art } from './stickers.js';
+
 export const SITE_NAME = 'BIJLI GAYI!';
 export const SITE_URL = location.origin;
 
 const NAV = [
-  { href: '/mohalla/', label: 'Mohalla' },
-  { href: '/slab/', label: 'Slab' },
-  { href: '/ups/', label: 'UPS' },
-  { href: '/tips/', label: 'Tips' },
+  ['Main menu', [
+    { href: '/', label: 'Home', ico: 'home' },
+    { href: '/mohalla/', label: 'Mohalla', ico: 'map', sub: [['#board-top', 'Gali board', 'eye'], ['#add', 'Gali add karo', 'plus']] },
+  ]],
+  ['Hisaab', [
+    { href: '/slab/', label: 'Slab', ico: 'gauge', sub: [['#calc', 'Calculator', 'calc'], ['#compare', '200 vs 201', 'zap'], ['#watchlist', 'Meter watchlist', 'clock']] },
+    { href: '/ups/', label: 'UPS', ico: 'battery' },
+  ]],
+  ['Aur', [
+    { href: '/tips/', label: 'Tips', ico: 'bulb' },
+    { href: '/about/', label: 'About', ico: 'info' },
+  ]],
 ];
 
 function currentPath() {
@@ -18,45 +29,77 @@ function currentPath() {
 function renderHeader() {
   const el = document.querySelector('[data-site-header]');
   if (!el) return;
-  const here = currentPath();
+  const here = currentPath(), html = document.documentElement;
+  const cur = (href) => (here === href ? ' aria-current="page"' : '');
+  const item = (n) => {
+    const open = n.sub && here === n.href;
+    return `<li class="side-item${open ? ' open' : ''}">
+      <div class="side-row"><a href="${n.href}" data-tip="${n.label}"${cur(n.href)}>${icon(n.ico)}<span>${n.label}</span></a>
+      ${n.sub ? `<button class="side-chev" type="button" aria-expanded="${!!open}" aria-label="${n.label} ke hissay">${icon('chev')}</button>` : ''}</div>
+      ${n.sub ? `<ul class="side-sub">${n.sub.map(([h, l, i]) => `<li><a href="${n.href}${h}">${icon(i)}<span>${l}</span></a></li>`).join('')}</ul>` : ''}
+    </li>`;
+  };
+  const logo = `<a class="logo" href="/" aria-label="Bijli Gayi! home"><i class="logo-mark">${icon('zap')}</i><span class="logo-text">Bijli <b>Gayi!</b></span></a>`;
   el.className = 'site-header';
   el.innerHTML = `
-    <div class="wrap">
-      <a class="logo" href="/">Bijli <span>Gayi!</span></a>
-      <nav class="nav" aria-label="Main">
-        ${NAV.map((n) => `<a href="${n.href}"${here === n.href ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
-      </nav>
-      <a class="btn btn-primary header-quote" href="/quote/"${here === '/quote/' ? ' aria-current="page"' : ''}>Quote</a>
-    </div>`;
+    <div class="topbar">${logo}
+      <a class="btn btn-primary btn-sm" href="/quote/"${cur('/quote/')}>Quote</a>
+      <button class="icon-btn" type="button" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Menu">${icon('menu')}</button>
+    </div>
+    <div class="scrim" data-close></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">${logo}
+        <button class="icon-btn side-fold" type="button" data-rail aria-label="Sidebar chhota ya bara karo">${icon('panel')}</button>
+        <button class="icon-btn side-x" type="button" data-close aria-label="Menu band karo">${icon('x')}</button>
+      </div>
+      <nav aria-label="Main">${NAV.map(([t, l]) => `<p class="side-title">${t}</p><ul>${l.map(item).join('')}</ul>`).join('')}</nav>
+      <a class="btn btn-primary side-quote" href="/quote/" data-tip="Quote"${cur('/quote/')}>${icon('quote')}<span>Solar / UPS quote</span></a>
+    </aside>`;
+
+  const menu = el.querySelector('[data-menu]');
+  const drawer = (open) => {
+    html.classList.toggle('drawer', open);
+    menu.setAttribute('aria-expanded', String(open));
+    if (open) el.querySelector('.sidebar a').focus({ preventScroll: true });
+  };
+  menu.addEventListener('click', () => drawer(true));
+  el.querySelectorAll('[data-close], .sidebar a').forEach((b) => b.addEventListener('click', () => drawer(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && html.classList.contains('drawer')) { drawer(false); menu.focus(); } });
+  el.querySelector('[data-rail]').addEventListener('click', () => {
+    try { localStorage.setItem('bijli:rail', html.classList.toggle('rail') ? '1' : '0'); } catch { /* storage blocked */ }
+  });
+  el.querySelectorAll('.side-chev').forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-expanded', String(b.closest('.side-item').classList.toggle('open')));
+  }));
 }
+
+// Our own little backup unit, fanned out behind the footer panel.
+const unit = (fill, screen) => `<svg viewBox="0 0 220 330" aria-hidden="true">
+  <rect x="5" y="5" width="210" height="320" rx="30" fill="${fill}" stroke="#210100" stroke-width="6"/>
+  <rect x="24" y="24" width="172" height="150" rx="16" fill="#210100"/>${screen}
+  <circle cx="62" cy="222" r="24" fill="#210100"/><path d="M62 222v-15" stroke="#FECE79" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="134" cy="214" r="11" fill="#FECE79" stroke="#210100" stroke-width="5"/><circle cx="170" cy="230" r="11" fill="#FECE79" stroke="#210100" stroke-width="5"/>
+  <path d="M40 274h140M40 290h140M40 306h140" stroke="#210100" stroke-width="5" stroke-linecap="round"/></svg>`;
+const on = (name) => `<g transform="translate(55 44) scale(1.1)">${art[name]}</g>`;
 
 function renderFooter() {
   const el = document.querySelector('[data-site-footer]');
   if (!el) return;
   el.className = 'site-footer';
   el.innerHTML = `
-    <div class="wrap">
-      <div class="footer-top">
-        <div>
-          <div class="footer-logo">Bijli<br><span>Gayi!</span></div>
-          <p class="small" style="margin-top:10px">Apni gali ki bijli, mohallay ki zubaan se.</p>
-        </div>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/mohalla/">Mohalla Board</a></li>
-          <li><a href="/slab/">Slab Bachao</a></li>
-          <li><a href="/ups/">UPS Calculator</a></li>
-          <li><a href="/quote/">Solar / UPS Quote</a></li>
-          <li><a href="/tips/">Bijli Tips</a></li>
-          <li><a href="/about/">About / FAQ</a></li>
-        </ul>
+    <div class="foot-art" aria-hidden="true">
+      ${unit('#E6A341', on('candle'))}${unit('#B14A36', on('bolt'))}${unit('#8C0902', '<text x="110" y="128" text-anchor="middle" font-size="84" font-weight="900" fill="#E6A341">201</text>')}${unit('#E6A341', on('pankha'))}${unit('#B14A36', on('surya'))}
+    </div>
+    <div class="foot-panel">
+      <div class="foot-links">
+        <ul><li><a href="/">Home</a></li><li><a href="/mohalla/">Mohalla board</a></li></ul>
+        <ul><li><a href="/slab/">Slab Bachao</a></li><li><a href="/ups/">UPS calculator</a></li></ul>
+        <ul><li><a href="/quote/">Solar / UPS quote</a></li><li><a href="/tips/">Bijli tips</a></li></ul>
+        <ul><li><a href="/about/">About / FAQ</a></li></ul>
       </div>
-      <div class="honest">
-        <strong>Honest data:</strong> bijli ka status sirf mohallay walon ki reports se aata hai — yeh official
-        loadshedding schedule nahi hai. "Demo data" likha ho to woh sirf misaal hai. Bill estimates base rate par hain,
-        taxes/adjustments extra.
-      </div>
-      <div class="footer-bottom">Made for Banao Express · No login · Aapka data sirf aapke phone mein (localStorage).</div>
+      <p class="honest"><strong>Honest data:</strong> bijli ka status sirf mohallay walon ki reports se aata hai, yeh official loadshedding schedule nahi. "Demo data" sirf misaal hai. Bill estimates base rate par hain, taxes/adjustments extra.</p>
+      <div class="foot-base"><span>Made for Banao Express</span><span class="foot-logo">Bijli <b>Gayi!</b></span><span>©2026</span></div>
+      <div class="foot-stickers" aria-hidden="true">${Object.keys(art).slice(0, 12).map((n) => `<svg viewBox="0 0 100 100">${art[n]}</svg>`).join('')}</div>
     </div>`;
 }
 
@@ -148,7 +191,7 @@ export function toast(msg) {
 export function fanSVG() {
   return `
   <svg class="fan" viewBox="0 0 200 200" role="img" aria-label="Pankha">
-    <circle cx="100" cy="100" r="96" fill="none" stroke="#210100" stroke-width="4" stroke-dasharray="6 10"/>
+    <circle cx="100" cy="100" r="96" class="fan-ring" fill="none" stroke="#210100" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
     <g class="blades">
       ${[0, 120, 240].map((a) => `
         <path transform="rotate(${a} 100 100)" d="M100 100 C 92 70, 88 30, 100 10 C 116 30, 114 72, 100 100 Z"
