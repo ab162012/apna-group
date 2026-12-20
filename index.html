@@ -572,6 +572,20 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 .add-song .row{display:flex;gap:12px;align-items:center}
 .add-song img{width:96px;height:64px;object-fit:cover;border-radius:12px;display:none}
 .add-song button{flex:1}</style>
+<style>
+/* login polish + plans declutter */
+.login{padding:36px 20px}
+.login:after{content:"❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵\A🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️\A❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵\A🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️\A❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵\A🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️\A❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵\A🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️ 🎵 ⚽ 🔥 ❤️";position:absolute;inset:-12%;white-space:pre;font-size:34px;line-height:2.4;letter-spacing:34px;opacity:.13;transform:rotate(-8deg);pointer-events:none}
+.login-card{padding:48px 44px 52px;width:min(460px,100%)}
+.login-logo{margin-bottom:26px}
+.avatar-orbit{margin:6px auto 10px}
+.login h1{margin:20px 0 30px;letter-spacing:.5px}
+.enter-pop{background:var(--red)!important;color:#fff!important;border:2px solid #7A0E1A!important;border-radius:14px!important;min-height:58px;padding:0 36px;font-size:17px;font-weight:700;box-shadow:0 6px 0 #7A0E1A,0 16px 30px rgba(0,0,0,.35)!important;transition:transform .12s,box-shadow .12s}
+.enter-pop:hover{transform:translateY(2px);box-shadow:0 4px 0 #7A0E1A,0 12px 24px rgba(0,0,0,.35)!important}
+.enter-pop:active{transform:translateY(6px);box-shadow:0 0 0 #7A0E1A!important}
+#page-home .stories-card,#page-home .quick,#page-home .plan-list,#page-home .reminder{display:none!important}
+#page-home .two{grid-template-columns:1fr!important;margin-top:18px}
+</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading apna group"><style>
@@ -610,7 +624,7 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
   <div class="login-card">
     <img class="logo-img login-logo" data-asset="logo.png" alt="apna group logo"><div class="avatar-orbit" aria-hidden="true"><svg viewBox="0 0 320 150"><ellipse cx="160" cy="75" rx="150" ry="62" fill="none" stroke="rgba(246,217,220,.55)" stroke-width="1.5"/><ellipse cx="160" cy="75" rx="104" ry="42" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/></svg><img class="orb o1" data-asset="avatar2.jpg" alt=""><img class="orb o2" data-asset="avatar4.jpg" alt=""><img class="orb o3" data-asset="avatar6.jpg" alt=""><img class="orb o4" data-asset="avatar8.jpg" alt=""><img class="login-dp" data-asset="avatar1.jpg" alt="Abdul Basit"></div>
     <h1>apna group</h1>
-    <button class="liquid" id="enterDemo">Enter demo squad ↗</button>
+    <button class="liquid pop enter-pop" id="enterDemo">Enter demo squad ↗</button>
   </div>
 </section>
 
@@ -646,21 +660,12 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
     <p>Rs 750 each · <span id="statPakka">5/8</span> pakke · <span id="statPakkaSub">3 more needed</span></p>
     <div class="stack" id="planStack"></div>
     <button class="liquid pakka-btn">Main pakka ↗</button><span class="stamp hidden" id="stamp">PAKKA ✓</span>
-    <p class="reminder">♡ Yaad rahe: khana 3:30 PM se pehle order karna hai</p>
   </article>
-  <div class="plan-list" role="list">
-    <button class="plan-row" data-go="chat"><span class="emo e-red">⚽</span><img loading="lazy" decoding="async" data-asset="avatar2.jpg" alt=""><span class="pr-main"><strong>Galli XI · Sunday Turf</strong><small>Salaar: Sunday pakka? Last over hero scene</small></span><span class="pr-meta"><time>2m</time><i class="unread">4</i><em class="chip-status pakka-chip">PAKKA ✓</em></span></button>
-    <button class="plan-row" data-go="chat"><span class="emo e-rose">🍵</span><img loading="lazy" decoding="async" data-asset="avatar5.jpg" alt=""><span class="pr-main"><strong>Chai after match</strong><small>Ahmed: hisaab clear, chai meri taraf se</small></span><span class="pr-meta"><time>12m</time><i class="unread">2</i><em class="chip-status">5 bande</em></span></button>
-    <button class="plan-row" data-go="chat"><span class="emo e-gold">🌯</span><img loading="lazy" decoding="async" data-asset="avatar3.jpg" alt=""><span class="pr-main"><strong>Shawarma run · cutoff 3:30</strong><small>Ebad: order list ready, tray bharo</small></span><span class="pr-meta"><time>1h</time><i class="unread">1</i><em class="chip-status due-chip">ORDER DUE</em></span></button>
-    <button class="plan-row" data-go="moments"><span class="emo e-maroon">📸</span><img loading="lazy" decoding="async" data-asset="avatar6.jpg" alt=""><span class="pr-main"><strong>Moments board</strong><small>Usman: last match photos up</small></span><span class="pr-meta"><time>2h</time><em class="chip-status">4 new</em></span></button>
-    <button class="plan-row" data-go="music"><span class="emo e-red">♫</span><img loading="lazy" decoding="async" data-asset="avatar7.jpg" alt=""><span class="pr-main"><strong>Squad Music</strong><small>Bilal: Turf Anthem on repeat</small></span><span class="pr-meta"><time>3h</time><em class="chip-status pakka-chip">8 listening</em></span></button>
-    <button class="plan-row" data-act="reveal"><span class="emo e-gold">♛</span><img loading="lazy" decoding="async" data-asset="avatar8.jpg" alt=""><span class="pr-main"><strong>Day 7 · Everyone crowned</strong><small>Secret help poll + evidence awards</small></span><span class="pr-meta"><time>Sun</time><em class="chip-status gold-chip">AWARDS</em></span></button>
-  </div>
   <div class="two">
     <article class="card poll-card"><small>SECRET HELP POLL</small><h2>🤝 Who helped most this week?</h2><div id="homePoll"></div><button class="liquid small" data-act="reveal">Reveal awards</button></article>
-    <article class="card"><div class="card-head"><h2>🌯 Match-day order</h2><span class="chip">Cutoff 3:30 PM</span></div><div id="order"></div><div class="order-foot"><strong>My total Rs <span id="orderTotal">0</span></strong><button class="liquid small" data-act="copyOrder">Copy summary</button></div></article>
+    <article class="card" style="display:none"><div class="card-head"><h2>🌯 Match-day order</h2><span class="chip">Cutoff 3:30 PM</span></div><div id="order"></div><div class="order-foot"><strong>My total Rs <span id="orderTotal">0</span></strong><button class="liquid small" data-act="copyOrder">Copy summary</button></div></article>
   </div>
-  <article class="card"><div class="card-head"><h2>🧾 Hisaab · Rs 750 each</h2><span class="chip">Rs <span id="collected">2,250</span> collected</span></div><div id="hisaab"></div></article>
+  <article class="card" style="display:none"><div class="card-head"><h2>🧾 Hisaab · Rs 750 each</h2><span class="chip">Rs <span id="collected">2,250</span> collected</span></div><div id="hisaab"></div></article>
   <div class="legacy-ids" aria-hidden="true"><span id="streakDay">5</span><span id="streakDots"></span><span id="bars1"></span><span id="ring"><span id="ringPct">38%</span></span><div id="week"></div><div id="radar"></div></div>
 </section>
 
