@@ -720,6 +720,49 @@ h1 .lucide,h2 .lucide{width:24px;height:24px;color:var(--red)}
 .react-pop{animation:reactPop .45s cubic-bezier(.34,1.56,.64,1)!important}
 @keyframes reactPop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-4deg)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.page.active,.messages .msg,.react-pop{animation:none!important}}
+</style><style>/* TACTILE-COLOUR press feel + cream/red balance, emoji only meaningful */
+button{-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s ease,filter .12s ease!important;will-change:transform}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+button:active,.pressed{transform:scale(.93) translateY(2px)!important;box-shadow:inset 0 3px 8px rgba(43,10,14,.28),0 2px 6px rgba(92,10,20,.18)!important;filter:brightness(.96)}
+button:focus-visible{outline:3px solid #E63946;outline-offset:2px}
+.liquid,.pop,.enter-pop,.pakka-btn{box-shadow:0 6px 0 #7A0E1A,0 14px 28px rgba(200,30,43,.30)}
+.liquid:active,.pop:active,.enter-pop:active,.pakka-btn:active{transform:scale(.96) translateY(5px)!important;box-shadow:0 1px 0 #7A0E1A,0 6px 14px rgba(200,30,43,.28)!important}
+.cognify button:active{transform:scale(.90)!important}
+.crow:active,.plan-row:active,.qrow:active,.pick:active{transform:scale(.985)!important}
+.send:active{transform:scale(.88) rotate(-6deg)!important}
+#gear:active{transform:scale(.90) rotate(30deg)!important}
+/* colour balance: cream base, red energy, maroon only text/deep accent */
+body{background:linear-gradient(160deg,#FFF7F5 0%,#FDECEC 55%,#F6D9DC 100%)!important}
+.card,.set-card,.chat-list,.glass-panel{background:#FFFDFB!important;color:#2B0A0E!important;border:1px solid #F6D9DC!important}
+.poll-card{background:linear-gradient(150deg,#FFF7F5,#FDE3E5)!important;color:#2B0A0E!important}
+.poll-card h2,.poll-card small{color:#C81E2B!important}
+.pinned-plan{background:linear-gradient(140deg,#E63946,#C81E2B)!important;color:#fff!important}
+.conversation{background:#FFFDFB!important;color:#2B0A0E!important;border:1px solid #F6D9DC!important}
+.player{background:linear-gradient(165deg,#E63946,#C81E2B 60%,#A41322)!important}
+.login,.onboard{background:linear-gradient(145deg,#FFF7F5 0%,#F6D9DC 38%,#E63946 78%,#C81E2B 100%)!important}
+.login-card,.glass-form{background:rgba(255,253,251,.88)!important;color:#2B0A0E!important;border:1px solid rgba(255,255,255,.7)!important}
+.login-card h1{color:#5C0A14!important}
+h1,h2,h3{color:#5C0A14}
+.player h1,.player h2,.pinned-plan h2{color:#fff!important}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}button:active{transform:none!important}}
+</style><style>/* CHAT-FIX badge pinned composer scrollbar bubbles */
+.cognify{overflow:visible!important}
+.cognify button{overflow:visible;padding-right:24px}
+.cognify button[data-go="chat"]{padding-right:34px}
+.cognify .unread{top:-5px!important;right:4px!important;z-index:2}
+.conversation{position:relative;padding:20px 20px 16px!important}
+.conversation .pinned{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px 18px!important;margin:14px 0 6px!important}
+.conversation .pinned small{display:block;letter-spacing:.1em;margin-bottom:4px}
+.conversation .pinned strong{display:block;line-height:1.35}
+.conversation .pinned p{margin:4px 0 0;line-height:1.4}
+.conversation .pinned .pakka-btn{flex:none;margin-left:auto}
+.messages{gap:14px!important;padding:18px 4px 20px!important;scrollbar-width:none}
+.messages::-webkit-scrollbar,.stories::-webkit-scrollbar,.chat-list .stories::-webkit-scrollbar{display:none;width:0;height:0}
+.stories,.chat-list .stories{scrollbar-width:none;-ms-overflow-style:none}
+.messages .msg{line-height:1.5;max-width:72%}
+.composer{position:sticky!important;bottom:12px!important;z-index:5;margin:14px 0 2px!important;box-shadow:0 12px 30px rgba(92,10,20,.16)!important}
+.share-row{padding:10px 2px 2px}
+@media(max-width:760px){.cognify button[data-go="chat"]{padding-right:26px}.messages .msg{max-width:84%}}
 </style></head>
 <body>
 <div id="loader" role="status" aria-label="Loading apna group"><style>
@@ -744,7 +787,7 @@ h1 .lucide,h2 .lucide{width:24px;height:24px;color:var(--red)}
 .dock button.on{background:linear-gradient(145deg,#E63946,#C81E2B 55%,#5C0A14)!important;color:#fff!important;box-shadow:0 12px 26px rgba(200,30,43,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
 .dock button:not(.on):hover{background:rgba(246,217,220,.85)!important}
 .dock .unread{position:absolute;top:4px;right:8px;background:#C81E2B;color:#fff;font:800 10px Poppins;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid #FFF7F5}
-</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad 👑</p><div class="bar"><i></i></div></div>
+</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad ❤️</p><div class="bar"><i></i></div></div>
 <script>window.__loadT=Date.now();addEventListener('DOMContentLoaded',function(){var wait=Math.max(0,1500-(Date.now()-window.__loadT));setTimeout(function(){var l=document.getElementById('loader');if(l){l.classList.add('done');setTimeout(function(){l.remove()},500)}},wait)});setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove()},4000);</script>
 
 <div id="intro" aria-hidden="true">
@@ -789,22 +832,22 @@ h1 .lucide,h2 .lucide{width:24px;height:24px;color:var(--red)}
   <article class="card stories-card"><div class="elastic" id="elastic"></div><strong class="big" id="squadCount">5/8</strong></article>
   <div class="quick" id="quick"></div>
   <article class="pinned-plan">
-    <span class="pin-tag">📌 PINNED PLAN</span><span class="badge cream">DEMO</span>
+    <span class="pin-tag">⚽ PINNED PLAN</span><span class="badge cream">DEMO</span>
     <h2>Sunday Turf · 4:00 PM · Arena Turf</h2>
     <p>Rs 750 each · <span id="statPakka">5/8</span> pakke · <span id="statPakkaSub">3 more needed</span></p>
     <div class="stack" id="planStack"></div>
     <button class="liquid pakka-btn">Main pakka ↗</button><span class="stamp hidden" id="stamp">PAKKA ✓</span>
   </article>
   <div class="two">
-    <article class="card poll-card"><small>SECRET HELP POLL</small><h2>🤝 Who helped most this week?</h2><div id="homePoll"></div><button class="liquid small" data-act="reveal">Reveal awards</button></article>
-    <article class="card" style="display:none"><div class="card-head"><h2>🌯 Match-day order</h2><span class="chip">Cutoff 3:30 PM</span></div><div id="order"></div><div class="order-foot"><strong>My total Rs <span id="orderTotal">0</span></strong><button class="liquid small" data-act="copyOrder">Copy summary</button></div></article>
+    <article class="card poll-card"><small>SECRET HELP POLL</small><h2>❤️ Who helped most this week?</h2><div id="homePoll"></div><button class="liquid small" data-act="reveal">Reveal awards</button></article>
+    <article class="card" style="display:none"><div class="card-head"><h2>Match-day order</h2><span class="chip">Cutoff 3:30 PM</span></div><div id="order"></div><div class="order-foot"><strong>My total Rs <span id="orderTotal">0</span></strong><button class="liquid small" data-act="copyOrder">Copy summary</button></div></article>
   </div>
-  <article class="card" style="display:none"><div class="card-head"><h2>🧾 Hisaab · Rs 750 each</h2><span class="chip">Rs <span id="collected">2,250</span> collected</span></div><div id="hisaab"></div></article>
+  <article class="card" style="display:none"><div class="card-head"><h2>Hisaab · Rs 750 each</h2><span class="chip">Rs <span id="collected">2,250</span> collected</span></div><div id="hisaab"></div></article>
   <div class="legacy-ids" aria-hidden="true"><span id="streakDay">5</span><span id="streakDots"></span><span id="bars1"></span><span id="ring"><span id="ringPct">38%</span></span><div id="week"></div><div id="radar"></div></div>
 </section>
 
 <section class="page" id="page-moments">
-  <div class="page-head"><h1>📸 Moments</h1><button class="pop" data-act="addMoment">+ Add moment</button></div>
+  <div class="page-head"><h1>❤️ Moments</h1><button class="pop" data-act="addMoment">+ Add moment</button></div>
   <div class="stories" id="stories"></div>
   <div class="feed" id="feed"></div>
 </section>
@@ -816,7 +859,7 @@ h1 .lucide,h2 .lucide{width:24px;height:24px;color:var(--red)}
   <button class="lib-item"><img data-asset="cover2.jpg" alt=""><span><strong>Turf Anthems</strong><small>Playlist · Galli XI</small></span></button>
   <button class="lib-item"><img data-asset="cover3.jpg" alt=""><span><strong>Chai Time</strong><small>Playlist · after match</small></span></button>
   <button class="lib-item"><img data-asset="cover4.jpg" alt=""><span><strong>Last Over</strong><small>Playlist · hero scene</small></span></button>
-  <h2 style="margin-top:22px">👑 Top bande</h2><div class="artist-circles" id="artistCircles"></div>
+  <h2 style="margin-top:22px">🔥 Top bande</h2><div class="artist-circles" id="artistCircles"></div>
  </aside>
  <div class="glass-panel">
   <div class="music-search"><span>⌕</span><input id="musicSearch" placeholder="Search songs, bande, phonk…" aria-label="Search music"></div>
@@ -824,13 +867,13 @@ h1 .lucide,h2 .lucide{width:24px;height:24px;color:var(--red)}
   <div class="day-card"><img id="dayCover" alt="Playlist of the day cover"><div class="day-copy"><small>PLAYLIST OF THE DAY · GALLI XI</small><h2>🎵 Squad Music</h2><span>Picked by your bande · real songs play in-app</span></div><button class="day-play" id="dayPlay" aria-label="Play">▶</button></div>
   <div class="card-head"><h2>🔥 Track list</h2><button class="pop small" data-act="addSong">+ Add song</button></div>
   <div id="picks"></div>
-  <div class="add-song"><h3>➕ Add music directly</h3>
+  <div class="add-song"><h3>🎵 Add music directly</h3>
 <input id="directLink" placeholder="Paste YouTube link…" aria-label="YouTube link">
 <div class="row"><img id="directThumb" alt="Song thumbnail"><input id="directTitle" placeholder="Song title (auto-filled)" aria-label="Song title"></div>
 <button class="liquid" id="directAdd">Add to squad queue ▶</button></div>
  </div>
- <aside class="glass-panel"><h2>🕘 Recent played</h2><div id="recentRail"></div>
-  <h2 style="margin-top:22px">💿 New picks</h2><div class="rail" id="albumRail"></div>
+ <aside class="glass-panel"><h2>🎵 Recent played</h2><div id="recentRail"></div>
+  <h2 style="margin-top:22px">🎵 New picks</h2><div class="rail" id="albumRail"></div>
  </aside>
 </div>
 <div class="player player-bar">
@@ -856,11 +899,11 @@ document.querySelectorAll('#musicChips button').forEach(function(b){b.onclick=fu
 
 <section class="page" id="page-chat">
   <div class="chat-wrap">
-    <div class="chat-list"><h1>💬 Chats</h1><p class="recent-label">Recent squad</p><div class="stories small" id="chatStories"></div><div class="chips"><button class="chip on">All</button><button class="chip">Squad</button><button class="chip">Polls</button></div><div id="chatRows"></div></div>
+    <div class="chat-list"><h1>❤️ Chats</h1><p class="recent-label">Recent squad</p><div class="stories small" id="chatStories"></div><div class="chips"><button class="chip on">All</button><button class="chip">Squad</button><button class="chip">Polls</button></div><div id="chatRows"></div></div>
     <div class="conversation">
       <div class="conv-head"><div class="stack" id="chatStack"></div><div><strong>Galli XI</strong><small>8 bande · <span id="chatPakka">5</span> pakke</small></div><button class="icon-btn" data-act="share">↗</button></div>
       <div class="pinned"><div><small>PINNED PLAN</small><strong>Sunday Turf · 4:00 PM · Arena</strong><p>Rs 750 each · <span id="pinCount">5/8</span> pakke</p></div><button class="liquid small pakka-btn">Main pakka</button></div>
-      <div class="messages" id="messages"></div><div class="typing hidden" id="typing"><span></span><span></span><span></span> Salaar is typing…</div><div class="share-row"><button data-share="plan"><i data-lucide="pin"></i> Share plan</button><button data-share="song"><i data-lucide="music"></i> Share song</button><button data-share="moment"><i data-lucide="camera"></i> Share moment</button><button data-share="poll"><i data-lucide="list-checks"></i> Poll</button></div><div class="emoji-picker hidden" id="emojiPicker"><button data-emoji="♥">♥</button><button data-emoji="♨">♨</button><button data-emoji="♛">♛</button><button data-emoji="☕">☕</button><button data-emoji="⚽">⚽</button><button data-emoji="✦">✦</button><button data-emoji="😂">😂</button><button data-emoji="🔥">🔥</button><button data-emoji="👏">👏</button><button data-emoji="🙌">🙌</button><button data-emoji="😎">😎</button><button data-emoji="🤝">🤝</button></div>
+      <div class="messages" id="messages"></div><div class="typing hidden" id="typing"><span></span><span></span><span></span> Salaar is typing…</div><div class="share-row"><button data-share="plan"><i data-lucide="pin"></i> Share plan</button><button data-share="song"><i data-lucide="music"></i> Share song</button><button data-share="moment"><i data-lucide="camera"></i> Share moment</button><button data-share="poll"><i data-lucide="list-checks"></i> Poll</button></div><div class="emoji-picker hidden" id="emojiPicker"><button data-emoji="❤️">❤️</button><button data-emoji="🔥">🔥</button><button data-emoji="⚽">⚽</button><button data-emoji="🎵">🎵</button></div>
       <div class="composer"><button class="icon-btn" data-act="attach">+</button><input id="msgInput" placeholder="Type message"><button class="icon-btn" data-act="emoji" aria-label="Emoji"><i data-lucide="smile"></i></button><button class="send" id="sendBtn" aria-label="Send"><i data-lucide="send-horizontal"></i></button></div>
     </div>
   </div>
@@ -1067,7 +1110,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  const em=e.target.closest('[data-emoji]');if(em){$('#msgInput').value+=em.dataset.emoji;$('#msgInput').focus()}
  const sh=e.target.closest('[data-share]');if(sh){const k=sh.dataset.share;
-  if(k=='plan')msgs.push(['sys','📌 Plan shared: Sunday Turf · 4:00 PM · Arena · Rs 750']);
+  if(k=='plan')msgs.push(['sys','⚽ Plan shared: Sunday Turf · 4:00 PM · Arena · Rs 750']);
   if(k=='song')msgs.push(['Abdul','♫ Shared song: '+songs[cur][0],true,'now']);
   if(k=='moment')msgs.push(['collage','Abdul','now']);
   if(k=='poll')msgs.push(['poll','Who helped most this week?']);
@@ -1267,7 +1310,7 @@ try{localStorage.setItem('ag-avatar',b.dataset.av)}catch(e){} toast('Avatar upda
 document.querySelectorAll('#swatches button').forEach(function(b){b.onclick=function(){
 document.documentElement.style.setProperty('--red',b.dataset.col);toast('Squad colour updated 🔥')}});
 var tt=document.getElementById('themeTgl');tt.onclick=function(){document.body.classList.toggle('dark');tt.classList.toggle('on')};
-var nt=document.getElementById('notifTgl');nt.onclick=function(){nt.classList.toggle('on');toast(nt.classList.contains('on')?'Notifications on 🔔':'Notifications off')};
+var nt=document.getElementById('notifTgl');nt.onclick=function(){nt.classList.toggle('on');toast(nt.classList.contains('on')?'Notifications on':'Notifications off')};
 document.getElementById('saveProfile').onclick=function(){toast('Profile saved ❤️ '+document.getElementById('setName').value)};
 document.getElementById('demoReset').onclick=function(){try{localStorage.clear()}catch(e){}location.reload()};
 })();
@@ -1297,4 +1340,8 @@ refreshIcons();addEventListener('load',refreshIcons);
 document.addEventListener('click',function(e){setTimeout(refreshIcons,60);
 var r=e.target.closest('.react-chips button,.share-row button');if(r){r.classList.remove('react-pop');void r.offsetWidth;r.classList.add('react-pop')}});
 setInterval(function(){if(document.querySelector('i[data-lucide]'))refreshIcons()},1600);
+</script><script>/* TACTILE-COLOUR haptic-feel press */
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(!b)return;
+b.classList.add('pressed');if(navigator.vibrate)navigator.vibrate(8);
+setTimeout(function(){b.classList.remove('pressed')},160)});
 </script></body></html>
