@@ -527,7 +527,7 @@ h1,h2,h3,.page-title,.section-title{text-transform:uppercase;letter-spacing:.04e
 #loader .bar{width:210px;height:8px;border-radius:99px;background:rgba(255,247,245,.25);overflow:hidden}
 #loader .bar i{display:block;height:100%;width:40%;border-radius:99px;background:#FECE79;animation:load 1s ease-in-out infinite}
 @keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
-</style><style>.liquid,.pop,.ghost,.primary-pill{border-radius:14px!important}.dock.hidden{display:none!important}</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad 👑</p><div class="bar"><i></i></div></div>
+</style><style>.liquid,.pop,.ghost,.primary-pill{border-radius:14px!important}.dock.hidden{display:none!important}.poll-card h2,.poll-card h3{color:#FFF7F5!important}.poll-card small{color:#F6D9DC!important}.banner h1,.banner h2,.player h2,.player h3,.login-card h1{color:#FFF7F5!important}</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad 👑</p><div class="bar"><i></i></div></div>
 <script>window.__loadT=Date.now();addEventListener('DOMContentLoaded',function(){var wait=Math.max(0,1500-(Date.now()-window.__loadT));setTimeout(function(){var l=document.getElementById('loader');if(l){l.classList.add('done');setTimeout(function(){l.remove()},500)}},wait)});setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove()},4000);</script>
 
 <div id="intro" aria-hidden="true">
@@ -638,7 +638,7 @@ h1,h2,h3,.page-title,.section-title{text-transform:uppercase;letter-spacing:.04e
     </div>
   </div>
 </section>
-<footer class="card foot"><img loading="lazy" decoding="async" class="foot-dp" data-asset="avatar1.jpg" alt="Abdul"><span><strong>apna group</strong> · solo + AI · 72h · organiser Rs 999/mo · Demo</span><button class="pop small" id="restartTour">↻ Restart tour</button></footer></main>
+<footer class="card foot"><img loading="lazy" decoding="async" class="foot-dp" data-asset="avatar1.jpg" alt="Abdul"><span><strong>apna group</strong> · solo + AI · 72h · organiser Rs 999/mo · Demo</span></footer></main>
 </div>
 
 <nav class="dock hidden" id="dock"></nav>
@@ -1007,8 +1007,7 @@ card.style.left=x+'px';card.style.top=y+'px';
 card.querySelector('#tourNext').onclick=()=>{i<steps.length-1?(i++,show()):end()};
 card.querySelector('#tourSkip').onclick=end;const bk=card.querySelector('#tourBack');if(bk)bk.onclick=()=>{i--;show()}},380)},60)}
 window.startTour=function(){i=0;show()};
-const rt=document.querySelector('#restartTour');if(rt)rt.onclick=()=>window.startTour();
-const ed=document.querySelector('#enterDemo');if(ed)ed.addEventListener('click',()=>{let done=false;try{done=localStorage.getItem('agTourDone')}catch(e){}if(!done)setTimeout(()=>window.startTour(),700)});
+
 })();
 </script>
 </body></html>
