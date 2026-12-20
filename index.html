@@ -499,6 +499,18 @@ body{color:var(--ink)}
 [data-theme=dark] body,[data-theme=dark] .card,[data-theme=dark] .stat{color:#FFF7F5}
 [data-theme=dark] .quick button{color:var(--rose)!important}
 [data-theme=dark] .quick span{background:rgba(246,217,220,.16)!important;color:var(--rose)!important}
+
+/* DECLUTTER 21:26 less is more */
+#quick,.stories-card{display:none!important}
+#page-home .two{grid-template-columns:1fr}
+#page-home .two .card:not(.poll-card){display:none}
+#page-home>article.card{display:none}
+.plans-head{margin-bottom:18px}
+.plan-list{display:grid;gap:4px;margin:18px 0}
+.avatar-grid.clean{max-width:340px;margin:8px auto}
+.dock-ico svg{width:24px;height:24px;display:block}
+.dock button{gap:3px}
+.ob-card{max-width:400px;margin:auto}
 </style>
 </head>
 <body>
@@ -522,7 +534,7 @@ body{color:var(--ink)}
 
 <section id="onboard" class="onboard hidden">
   <div class="ob-phone">
-    <div class="segments" id="segments"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="segments" id="segments"><i></i><i></i><i></i><i></i></div>
     <button class="skip" id="skipOnboard">Skip</button>
     <div id="obBody"></div>
     <button class="liquid ob-cta" id="obNext">Get Started</button>
@@ -650,7 +662,7 @@ mask.style.strokeDashoffset=Math.max(0,len-Math.max(0,on-10));plane.style.opacit
 if(t>2320)leave();if(!left||t<3000)requestAnimationFrame(frame)})(t0);
 el.onclick=leave;addEventListener('keydown',leave,{once:true});setTimeout(leave,3200)})();
 /* nav */
-const pages=[['home','▤','Plans','5/8'],['moments','◎','Moments','4'],['music','♫','Music','8'],['chat','✉','Chat','4']];
+const pages=[['home','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>','Plans'],['moments','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>','Moments'],['music','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>','Music'],['chat','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>','Chat']];
 $('#dock').innerHTML=pages.map(p=>`<button class="${p[0]=='home'?'on':''}" data-go="${p[0]}" aria-label="${p[2]}"><span class="dock-ico">${p[1]}</span><span class="dock-label">${p[2]}</span>${p[0]=='chat'?'<i class="unread">4</i>':''}</button>`).join('');
 function go(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id=='page-'+id));
 $$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));
@@ -807,15 +819,10 @@ document.addEventListener('click',e=>{
 const _emojiAct=document.querySelector('[data-act="emoji"]');
 /* onboarding */
 const obSteps=[
- {k:'Made for squads like yours',t:'Your bande.<br>Your plans.<br>Everyone crowned.',p:'Moments, music and match-day plans — it all starts here.',html:'<div class="ob-fan"><figure class="f-l"><img src="${asset(\'moment1.jpg\')}" alt=""></figure><figure class="f-r"><img src="${asset(\'moment2.jpg\')}" alt=""></figure><figure class="f-c"><img src="${asset(\'moment3.jpg\')}" alt=""></figure></div>'},
- {k:'Step 1 of 5',t:'What is your name?',p:'Your squad sees this on every plan, poll and award.',html:'<div class="ob-card"><input class="glass-input" placeholder="Abdul Basit" id="obName"><input class="glass-input" placeholder="Phone · 03XX XXXXXXX"></div>'},
- {k:'Step 2 of 5',t:'Add your bande',p:'Only people you pick are added. Nothing else is uploaded.',html:'<div class="choice-grid"><button class="choice on">Allow contacts<small>Pick your squad</small></button><button class="choice">Skip for now<small>Add later</small></button></div>'},
- {k:'Step 3 of 5',t:'Pick a username',p:'And your squad colour — this is your DP everywhere.',html:'<div class="ob-card"><input class="glass-input" placeholder="@abdulbasit"><div class="interests"><button class="interest on">Maroon</button><button class="interest">Red</button><button class="interest">Rose</button><button class="interest">Gold</button></div><div class="ob-dp-preview"><img src="${asset(\'avatar1.jpg\')}" alt="Your DP"><div><strong style="font-family:Poppins;font-size:20px">Abdul Basit</strong><br><span style="color:var(--rose)">@abdulbasit · Galli XI</span></div></div></div>'},
- {k:'Create your Avatar',t:'Create your Avatar<br>with apna magic',p:'Pick your 3D DP. This is you on every plan, poll and award.',html:'<div class="avatar-create"><div class="avatar-orbit ob-orbit"><svg viewBox="0 0 320 150"><ellipse cx="160" cy="75" rx="150" ry="62" fill="none" stroke="rgba(246,217,220,.55)" stroke-width="1.5"/></svg><img class="orb o1" src="${asset(\'avatar2.jpg\')}" alt=""><img class="orb o2" src="${asset(\'avatar4.jpg\')}" alt=""><img class="orb o3" src="${asset(\'avatar6.jpg\')}" alt=""><img class="orb o4" src="${asset(\'avatar8.jpg\')}" alt=""><img class="login-dp" id="obAvatarPreview" src="${asset(\'avatar1.jpg\')}" alt="Your avatar"></div><div class="avatar-grid">'+[1,2,3,4,5,6,7,8,9].map(i=>`<button class="avatar-pick ${i==1?'on':''}" data-avatar="${i}" aria-label="Avatar ${i}"><img src="${asset('avatar'+(i)+'.jpg')}" alt=""><i>✓</i></button>`).join('')+'</div><div class="customize-chips"><button class="interest on">Hair</button><button class="interest">Outfit</button><button class="interest">Accessories</button></div><p class="tiny" style="text-align:center">3D avatar · demo set, yours to change anytime</p></div>'},
- {k:'Step 4 of 5',t:'Choose what your squad is into',p:'We set your first 7-day challenge from this.',html:'<div class="interests">'+['Cricket','Football','Music','Study','Gym','Chai','Gaming','Fajr','Food runs','No-scroll'].map((x,i)=>`<button class="interest ${i<3?'on':''}">${x}</button>`).join('')+'</div>'},
- {k:'Squad bond',t:'Pick your bond.',p:'One mark. Every plan, poll, award.',html:'<div class="bond-grid">'+[['♥','Heart'],['♨','Fire'],['♛','Crown'],['☕','Chai'],['⚽','Football'],['✦','Clap']].map((b,i)=>`<button class="bond ${i==2?'on':''}"><span class="bond-emoji">${b[0]}</span>${b[1]}</button>`).join('')+'</div>'},
- {k:'Almost there',t:'How much time can your squad spare?',p:'Be honest. The streak only works if it is real.',html:'<div class="choice-grid"><button class="choice">2 min<small>Barely awake. Fine.</small></button><button class="choice on">5 min<small>Where most squads start</small></button><button class="choice">10 min<small>Ambitious. Respect.</small></button><button class="choice">20 min<small>Show-off</small></button></div>'},
- {k:'Last step · Demo account',t:'Your demo account is ready',p:'Use this profile to explore Galli XI. No password, nothing to install.',html:'<div class="ob-card demo-account"><div class="ob-dp-preview"><img id="demoDp" src="${asset(\'avatar1.jpg\')}" alt="Demo DP"><div><strong style="font-family:Poppins;font-size:20px">Abdul Basit</strong><br><span style="color:var(--rose)">@abdulbasit · Galli XI · Demo</span></div></div><input class="glass-input" value="Abdul Basit" aria-label="Demo name"><input class="glass-input" value="@abdulbasit" aria-label="Demo username"><input class="glass-input" value="Galli XI · 8 bande" aria-label="Demo squad"></div>'}];
+ {k:'apna group',t:'Your bande.<br>Everyone crowned.',p:'Plans, moments, music — one squad, one place.',html:''},
+ {k:'Step 1 of 2',t:'What is your name?',p:'This is how your squad sees you.',html:'<div class="ob-card"><input class="glass-input" placeholder="Abdul Basit" id="obName"><input class="glass-input" placeholder="@abdulbasit"></div>'},
+ {k:'Step 2 of 2',t:'Pick your avatar',p:'One tap. Change it anytime.',html:'<div class="avatar-grid clean">'+[1,2,3,4,5,6,7,8,9].map(i=>`<button class="avatar-pick ${i==1?'on':''}" data-avatar="${i}" aria-label="Avatar ${i}"><img src="${asset('avatar'+(i)+'.jpg')}" alt=""><i>✓</i></button>`).join('')+'</div>'},
+ {k:'Ready',t:'Your demo account is ready',p:'Explore Galli XI. No password.',html:'<div class="ob-card demo-account"><div class="ob-dp-preview"><img id="demoDp" src="${asset(\'avatar1.jpg\')}" alt="Demo DP"><div><strong style="font-family:Poppins;font-size:20px">Abdul Basit</strong><br><span style="color:var(--rose)">@abdulbasit · Galli XI</span></div></div></div>'}];
 let ob=0;
 function renderOb(){$('#obBody').innerHTML=`<p class="ob-kicker">${obSteps[ob].k}</p><h2>${obSteps[ob].t}</h2><p class="ob-sub">${obSteps[ob].p}</p>${obSteps[ob].html}`;
  $$('#segments i').forEach((s,i)=>s.classList.toggle('on',i<=ob));
