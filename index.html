@@ -635,6 +635,55 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 .composer .icon-btn{background:#F6D9DC;color:#5C0A14;border:0;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:16px}
 @media(max-width:900px){.chat-wrap{grid-template-columns:1fr!important}.chat-list{display:block!important}}
 </style>
+<style>
+/* Music glass dashboard red/cream */
+#page-music{background:linear-gradient(150deg,#FFF7F5,#F6D9DC 55%,#FFF7F5);border-radius:34px;padding:24px}
+.glass-dash{display:grid;grid-template-columns:240px 1fr 280px;gap:20px;align-items:start}
+.glass-panel{background:rgba(255,247,245,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:28px;padding:22px;box-shadow:0 18px 44px rgba(92,10,20,.12);color:#2B0A0E}
+.glass-panel h2{color:#5C0A14;margin:0 0 14px;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+.lib-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:18px;padding:11px;cursor:pointer;font:inherit;color:#2B0A0E}
+.lib-item:hover,.lib-item.on{background:#F6D9DC}
+.lib-item img,.lib-ico{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none}
+.lib-ico{display:grid;place-items:center;background:linear-gradient(140deg,#E63946,#C81E2B);color:#fff;font-size:20px}
+.lib-item small{display:block;color:#8A5A60}
+.music-search{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #F6D9DC;border-radius:999px;padding:8px 18px;margin-bottom:14px}
+.music-search input{flex:1;border:0;outline:0;font:inherit;background:transparent;color:#2B0A0E}
+.music-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.music-chips button{border:0;border-radius:999px;padding:9px 18px;background:#fff;color:#5C0A14;font-weight:700;cursor:pointer;font-family:Poppins}
+.music-chips button.on{background:#141414;color:#FFF7F5}
+.day-card{position:relative;border-radius:26px;overflow:hidden;margin-bottom:20px;box-shadow:0 22px 48px rgba(92,10,20,.28)}
+.day-card img{width:100%;height:280px;object-fit:cover;display:block}
+.day-card .day-copy{position:absolute;inset:auto 0 0 0;padding:44px 24px 20px;background:linear-gradient(transparent,rgba(43,10,14,.88));color:#fff}
+.day-card .day-copy small{color:#F6D9DC;font-weight:800;letter-spacing:.1em}
+.day-card .day-copy h2{color:#fff;margin:4px 0;font-size:30px}
+.day-play{position:absolute;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;border:0;background:#C81E2B;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.pick{display:flex;gap:13px;align-items:center;padding:11px;border-radius:18px}
+.pick:hover{background:rgba(246,217,220,.65)}
+.pick .cover-sm{width:54px;height:54px;border-radius:14px;object-fit:cover}
+.pick div{flex:1;min-width:0}.pick strong{display:block;color:#5C0A14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pick small{color:#8A5A60}
+.pick .picker{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pick .vote{border:0;background:transparent;font-size:19px;color:#D8A7AD;cursor:pointer}.pick .vote.on{color:#C81E2B}
+.pick .icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:#141414;color:#fff;cursor:pointer}
+.add-song{background:rgba(246,217,220,.55);border-radius:20px;padding:16px;margin:16px 0}
+.add-song input{width:100%;box-sizing:border-box;border:1.5px solid #fff;border-radius:13px;padding:12px 14px;font:inherit;margin-bottom:10px;background:#fff;color:#2B0A0E}
+.add-song .row{display:flex;gap:10px}.add-song .row img{width:74px;height:52px;object-fit:cover;border-radius:12px;display:none}
+#recentRail{display:grid;gap:12px}
+#recentRail figure{position:relative;margin:0;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.65);border-radius:18px;padding:10px}
+#recentRail figure img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+#recentRail figcaption{flex:1;color:#5C0A14;font-weight:700}#recentRail figcaption small{display:block;color:#8A5A60;font-weight:500}
+#recentRail figure:after{content:"♥";color:#C81E2B;font-size:18px;padding-right:6px}
+.player-bar{position:sticky;bottom:16px;margin-top:20px;display:flex;gap:18px;align-items:center;background:rgba(43,10,14,.92);backdrop-filter:blur(18px);color:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 24px 52px rgba(43,10,14,.42);z-index:40}
+.player-bar .cover{width:62px;height:62px;border-radius:16px;object-fit:cover;flex:none}
+.player-bar h1{font-size:18px;margin:0;color:#fff}.player-bar p{margin:2px 0 0;color:#F6D9DC;font-size:13px}
+.player-bar .transport{display:flex;gap:8px;align-items:center;margin-left:auto}
+.player-bar .transport button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,247,245,.14);color:#fff;cursor:pointer;font-size:16px}
+.player-bar .transport .pause{background:#C81E2B;width:54px;height:54px;font-size:20px}
+.player-bar .progress{flex:1;min-width:90px;height:6px;background:rgba(255,247,245,.22);border-radius:99px;position:relative}
+.player-bar .progress i{position:absolute;left:0;top:0;bottom:0;background:#E63946;border-radius:99px}
+.player-bar .times{color:#F6D9DC;font-size:12px;white-space:nowrap}
+.player-bar .queue,.player-bar .embed{display:none}
+@media(max-width:1080px){.glass-dash{grid-template-columns:1fr}.player-bar{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading apna group"><style>
@@ -725,33 +774,49 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 </section>
 
 <section class="page" id="page-music">
-  <div class="artist-hero">
-    <img loading="lazy" decoding="async" data-asset="moment3.jpg" alt="">
-    <div class="artist-copy"><small>GALLI XI · 8 BANDE LISTENING</small><h1>🎵 Squad Music</h1><p>1,973 plays this month · picked by your bande</p></div>
-  </div>
-  <div class="music-grid">
-    <div class="player">
-      <div class="player-top"><span>‹</span><small>SONG OF THE DAY · DEMO</small><span id="favBtn">♡</span></div>
-      <img loading="lazy" decoding="async" class="cover" id="cover" data-asset="cover1.jpg" alt="Album cover">
-      <h1 id="songTitle">Turf Anthem</h1><p id="songArtist">Galli XI picks · picked by Salaar</p>
-      <div class="transport glass-bar"><button data-act="shuffle">⇄</button><button data-act="prev">⏮</button><button class="pause" id="playBtn">▶</button><button data-act="next">⏭</button><button data-act="repeat">↻</button></div>
-      <div class="progress"><i id="progBar"></i><b id="progThumb"></b></div><div class="times"><span id="elapsed">0:00</span><span>-3:39</span></div>
-      <div class="queue" id="queue"></div><div class="embed" id="embedBox">Add a YouTube / Spotify link and the real player loads here.</div>
-    </div>
-    <div class="music-side">
-      <article class="card"><div class="card-head"><h2>🔥 Popular songs</h2><button class="pop small" data-act="addSong">+ Add song</button></div><div class="add-song"><h3>➕ Add music directly</h3>
+<div class="glass-dash">
+ <aside class="glass-panel"><h2>🎵 Library</h2>
+  <button class="lib-item on"><span class="lib-ico">♥</span><span><strong>Liked songs</strong><small>Your bande hearts</small></span></button>
+  <button class="lib-item"><img data-asset="cover2.jpg" alt=""><span><strong>Turf Anthems</strong><small>Playlist · Galli XI</small></span></button>
+  <button class="lib-item"><img data-asset="cover3.jpg" alt=""><span><strong>Chai Time</strong><small>Playlist · after match</small></span></button>
+  <button class="lib-item"><img data-asset="cover4.jpg" alt=""><span><strong>Last Over</strong><small>Playlist · hero scene</small></span></button>
+  <h2 style="margin-top:22px">👑 Top bande</h2><div class="artist-circles" id="artistCircles"></div>
+ </aside>
+ <div class="glass-panel">
+  <div class="music-search"><span>⌕</span><input id="musicSearch" placeholder="Search songs, bande, phonk…" aria-label="Search music"></div>
+  <div class="music-chips" id="musicChips"><button class="on" data-f="">All</button><button data-f="phonk slowed montagem aura listen">🔥 Phonk</button><button data-f="wishes talwiinder hasan">❤️ Punjabi</button><button data-f="slowed reverb">🎵 Slowed</button></div>
+  <div class="day-card"><img id="dayCover" alt="Playlist of the day cover"><div class="day-copy"><small>PLAYLIST OF THE DAY · GALLI XI</small><h2>🎵 Squad Music</h2><span>Picked by your bande · real songs play in-app</span></div><button class="day-play" id="dayPlay" aria-label="Play">▶</button></div>
+  <div class="card-head"><h2>🔥 Track list</h2><button class="pop small" data-act="addSong">+ Add song</button></div>
+  <div id="picks"></div>
+  <div class="add-song"><h3>➕ Add music directly</h3>
 <input id="directLink" placeholder="Paste YouTube link…" aria-label="YouTube link">
 <div class="row"><img id="directThumb" alt="Song thumbnail"><input id="directTitle" placeholder="Song title (auto-filled)" aria-label="Song title"></div>
-<button class="liquid" id="directAdd">Add to squad queue ▶</button></div><div id="picks"></div></article>
-      <article class="card"><div class="card-head"><h2>👑 Top bande</h2><small>Trending pickers</small></div><div class="artist-circles" id="artistCircles"></div></article>
-    </div>
-  </div>
-  <div class="card-head rail-head"><h2>💿 New album picks</h2><small>All songs ›</small></div>
-  <div class="rail" id="albumRail"></div>
-  <div class="card-head rail-head"><h2>🕘 Recently played</h2><small>See all ›</small></div>
-  <div class="rail" id="recentRail"></div>
-  <div class="playlists"><article><img loading="lazy" decoding="async" data-asset="cover2.jpg" alt=""><h3>Turf Anthems</h3></article><article><img loading="lazy" decoding="async" data-asset="cover3.jpg" alt=""><h3>Chai Time</h3></article><article><img loading="lazy" decoding="async" data-asset="cover4.jpg" alt=""><h3>Last Over</h3></article></div>
+<button class="liquid" id="directAdd">Add to squad queue ▶</button></div>
+ </div>
+ <aside class="glass-panel"><h2>🕘 Recent played</h2><div id="recentRail"></div>
+  <h2 style="margin-top:22px">💿 New picks</h2><div class="rail" id="albumRail"></div>
+ </aside>
+</div>
+<div class="player player-bar">
+  <img class="cover" id="cover" alt="Album cover">
+  <div><h1 id="songTitle">Wishes</h1><p id="songArtist">Hasan Raheem ft Talwiinder</p></div>
+  <span id="favBtn" style="cursor:pointer;font-size:20px">♡</span>
+  <div class="progress"><i id="progBar"></i><b id="progThumb"></b></div>
+  <div class="times"><span id="elapsed">0:00</span> / -3:39</div>
+  <div class="transport"><button data-act="shuffle">⇄</button><button data-act="prev">⏮</button><button class="pause" id="playBtn">▶</button><button data-act="next">⏭</button><button data-act="repeat">↻</button></div>
+  <div class="queue" id="queue"></div><div class="embed" id="embedBox"></div>
+</div>
 </section>
+<script>
+(function(){function sync(){var c=document.getElementById('cover'),d=document.getElementById('dayCover');if(c&&d&&c.src)d.src=c.src}
+setInterval(sync,600);sync();
+document.getElementById('dayPlay').onclick=function(){document.getElementById('playBtn').click()};
+function filter(q){q=(q||'').toLowerCase();document.querySelectorAll('#picks .pick').forEach(function(el){el.style.display=!q||q.split(' ').some(function(w){return w&&el.textContent.toLowerCase().includes(w)})?'':'none'})}
+document.getElementById('musicSearch').addEventListener('input',function(e){filter(e.target.value)});
+document.querySelectorAll('#musicChips button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#musicChips button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filter(b.dataset.f)}});
+})();
+</script>
+
 
 <section class="page" id="page-chat">
   <div class="chat-wrap">
