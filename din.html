@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APNA DIN — har bande ka din, sorted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Poppins,sans-serif}body{background:#FFF7F5;color:#2B0A0E;min-height:100vh}
+body:before{content:"❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵 ❤️ 🔥 ⚽ 🎵";position:fixed;inset:0;font-size:44px;line-height:2.2;letter-spacing:36px;opacity:.05;pointer-events:none;overflow:hidden}
+nav{position:sticky;top:14px;z-index:9;max-width:760px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px solid rgba(200,30,43,.16);border-radius:999px;box-shadow:0 12px 32px rgba(92,10,20,.12)}
+nav .links{display:flex;gap:4px}nav a{color:#5C0A14;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;transition:.15s}nav a:hover{background:#F6D9DC}nav a:active{transform:scale(.93)}
+nav .brand{font-weight:800;letter-spacing:.04em;color:#C81E2B}
+main{max-width:1080px;margin:0 auto;padding:34px 20px 70px;position:relative}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;text-transform:uppercase;line-height:1.02}h1 span{color:#C81E2B}
+.sub{color:#7a3a41;font-weight:500;margin:10px 0 26px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #f3d7da;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(92,10,20,.07);animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card h2{font-size:19px;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:9px;margin-bottom:14px}.card h2 svg{color:#C81E2B;width:21px;height:21px}
+button{cursor:pointer;border:0;font-weight:700;border-radius:14px;padding:11px 18px;background:#C81E2B;color:#fff;box-shadow:0 5px 0 #5C0A14;transition:.12s;font-size:14px}
+button:hover{transform:translateY(-1px)}button:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 #5C0A14}
+button.ghost{background:#F6D9DC;color:#5C0A14;box-shadow:0 5px 0 #e3aeb4}
+input,textarea{width:100%;padding:12px 14px;border:2px solid #f0ccd0;border-radius:14px;font:inherit;font-size:14px;background:#FFF7F5;outline:none}input:focus,textarea:focus{border-color:#C81E2B}
+.row{display:flex;gap:9px}.row input{flex:1}
+.prayer{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:#FFF7F5;margin-bottom:8px;font-weight:600}
+.prayer button{padding:7px 14px}.prayer.done{background:#F6D9DC}.prayer.done button{background:#5C0A14}
+.big{font-size:42px;font-weight:800;color:#C81E2B;line-height:1}
+.dots{display:flex;gap:9px;margin:8px 0}.dot{width:34px;height:34px;border-radius:50%;background:#F6D9DC;display:grid;place-items:center;font-size:11px;font-weight:700;color:#5C0A14}.dot.on{background:#C81E2B;color:#fff}
+ul{list-style:none}li{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f7e3e5;font-size:14px;font-weight:500}li.done span{text-decoration:line-through;opacity:.5}
+li input{width:auto;accent-color:#C81E2B;transform:scale(1.25)}
+.bar{height:12px;background:#F6D9DC;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#C81E2B;border-radius:99px;transition:.3s}
+.mut{color:#7a3a41;font-size:13px;font-weight:500}.stat{display:flex;gap:22px;margin:12px 0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#5C0A14;color:#fff;padding:13px 22px;border-radius:99px;font-weight:600;transition:.3s;z-index:20}#toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:#7a3a41;font-weight:600;padding:0 20px 40px}
+@media(max-width:640px){nav .links a{padding:8px 9px;font-size:13px}}
+</style></head><body>
+<nav><span class="brand">❤️ APNA DIN</span><div class="links"><a href="#deen">Deen</a><a href="#football">Football</a><a href="#tasks">Tasks</a><a href="#dump">Dump</a></div><button class="ghost" onclick="shareCard()">Share</button></nav>
+<main>
+<h1 id="greet">Assalamualaikum</h1>
+<p class="sub" id="dateline"></p>
+<div class="grid">
+<section class="card" id="dump"><h2><i data-lucide="zap"></i>Quick Dump</h2>
+<textarea id="dumpIn" rows="3" placeholder="Dimaag mein jo hai, yahan daal do — thought, link, anything"></textarea>
+<div style="height:10px"></div><button onclick="addDump()">Dump karo</button>
+<ul id="dumpList"></ul></section>
+
+<section class="card" id="deen"><h2><i data-lucide="moon-star"></i>Deen — Aaj ki Namaz</h2>
+<div id="prayers"></div>
+<div class="stat"><div><div class="big" id="qaza">0</div><div class="mut">Qaza count</div></div>
+<div><div class="big" id="dhikr">0</div><div class="mut">Dhikr</div></div></div>
+<div class="row"><button class="ghost" onclick="bump('qaza',1)">Qaza +1</button><button class="ghost" onclick="bump('qaza',-1)">Qaza −1</button><button onclick="bump('dhikr',1)">SubhanAllah +1</button></div>
+<p class="mut" style="margin-top:14px">7-day consistency</p><div class="dots" id="dots"></div></section>
+
+<section class="card" id="football"><h2><i data-lucide="volleyball"></i>Football Log</h2>
+<div class="row"><input id="fMin" type="number" placeholder="Minutes"><input id="fGoals" type="number" placeholder="Goals"></div>
+<div style="height:9px"></div><button onclick="addFootball()">Session log karo ⚽</button>
+<div class="stat"><div><div class="big" id="fTotalMin">0</div><div class="mut">Total minutes</div></div>
+<div><div class="big" id="fTotalGoals">0</div><div class="mut">Total goals</div></div></div>
+<ul id="fList"></ul></section>
+
+<section class="card" id="tasks"><h2><i data-lucide="list-checks"></i>Aaj ke Tasks</h2>
+<div class="row"><input id="taskIn" placeholder="Naya task likho"><button onclick="addTask()">Add</button></div>
+<div class="bar"><i id="taskBar" style="width:0%"></i></div><p class="mut" id="taskPct">0% done</p>
+<ul id="taskList"></ul></section>
+</div>
+</main>
+<footer>APNA DIN ❤️ No account. Sab tumhare browser mein save. Demo data labelled — apna data khud bharo.</footer>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
+let S=JSON.parse(localStorage.getItem('apnaDin')||'{}');
+S.dums=S.dums||[];S.tasks=S.tasks||[{t:'Fajr ke baad 10 min Quran',done:false},{t:'Training / walk 30 min',done:false}];
+S.pray=S.pray||{};S.qaza=S.qaza||0;S.dhikr=S.dhikr||0;S.foot=S.foot||[];S.days=S.days||{};
+const save=()=>localStorage.setItem('apnaDin',JSON.stringify(S));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);navigator.vibrate&&navigator.vibrate(8)};
+const h=new Date().getHours();$('greet').innerHTML=(h<12?'Subah bakhair':h<17?'Assalamualaikum':'Shaam bakhair')+', <span>bande</span>';
+$('dateline').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — har bande ka din, sorted. No account, sab browser mein save.';
+function render(){
+ const P=['Fajr','Zuhr','Asr','Maghrib','Isha'];S.pray[today]=S.pray[today]||{};
+ $('prayers').innerHTML=P.map(p=>`<div class="prayer ${S.pray[today][p]?'done':''}"><span>${p}</span><button onclick="togglePrayer('${p}')">${S.pray[today][p]?'✓ Parh li':'Mark'}</button></div>`).join('');
+ $('qaza').textContent=S.qaza;$('dhikr').textContent=S.dhikr;
+ const done=P.filter(p=>S.pray[today][p]).length;S.days[today]=done>=3;
+ $('dots').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5),k=d.toISOString().slice(0,10);return `<div class="dot ${S.days[k]?'on':''}">${'SMTWTFS'[d.getDay()]}</div>`}).join('');
+ $('dumpList').innerHTML=S.dums.slice(0,6).map(d=>`<li><span>${d.replace(/</g,'&lt;')}</span></li>`).join('');
+ $('fTotalMin').textContent=S.foot.reduce((a,f)=>a+f.min,0);$('fTotalGoals').textContent=S.foot.reduce((a,f)=>a+f.goals,0);
+ $('fList').innerHTML=S.foot.slice(-5).reverse().map(f=>`<li><span>⚽ ${f.min} min · ${f.goals} goals · ${f.date}</span></li>`).join('');
+ $('taskList').innerHTML=S.tasks.map((t,i)=>`<li class="${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${t.t.replace(/</g,'&lt;')}</span></li>`).join('');
+ const pct=S.tasks.length?Math.round(S.tasks.filter(t=>t.done).length/S.tasks.length*100):0;
+ $('taskBar').style.width=pct+'%';$('taskPct').textContent=pct+'% done — '+S.tasks.filter(t=>t.done).length+'/'+S.tasks.length+' tasks';
+ save();window.lucide&&lucide.createIcons();
+}
+function togglePrayer(p){S.pray[today][p]=!S.pray[today][p];render();toast(S.pray[today][p]?p+' ✓ Alhamdulillah':p+' unmarked')}
+function bump(k,n){S[k]=Math.max(0,S[k]+n);render()}
+function addDump(){const v=$('dumpIn').value.trim();if(!v)return;S.dums.unshift(v);$('dumpIn').value='';render();toast('Dump saved ❤️')}
+function addFootball(){const min=+$('fMin').value||0,goals=+$('fGoals').value||0;if(!min)return toast('Minutes likho pehle');S.foot.push({min,goals,date:today});$('fMin').value='';$('fGoals').value='';render();toast('Session logged ⚽')}
+function addTask(){const v=$('taskIn').value.trim();if(!v)return;S.tasks.push({t:v,done:false});$('taskIn').value='';render()}
+function toggleTask(i){S.tasks[i].done=!S.tasks[i].done;render()}
+function shareCard(){const P=['Fajr','Zuhr','Asr','Maghrib','Isha'],done=P.filter(p=>S.pray[today]&&S.pray[today][p]).length;
+ const txt=`❤️ APNA DIN — aaj ka din sorted\nNamaz: ${done}/5 · Dhikr: ${S.dhikr} · Tasks: ${S.tasks.filter(t=>t.done).length}/${S.tasks.length} · Football: ${S.foot.reduce((a,f)=>a+f.min,0)} min\nHar bande ka din, sorted.`;
+ navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('Share card copied 📋')):toast(txt)}
+render();
+</script></body></html>
