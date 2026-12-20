@@ -62,12 +62,12 @@ footer{text-align:center;color:#7a3a41;font-weight:600;padding:0 20px 40px}
 <ul id="taskList"></ul></section>
 </div>
 </main>
-<footer>APNA DIN ❤️ No account. Sab tumhare browser mein save. Demo data labelled — apna data khud bharo.</footer>
+<div style="text-align:center;padding:0 20px 18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button onclick="shareCard()">📋 Share day card</button><button class="ghost" onclick="exportJSON()">Export JSON</button><label class="ghost" style="cursor:pointer;border-radius:14px;padding:11px 18px;background:#F6D9DC;color:#5C0A14;font-weight:700;box-shadow:0 5px 0 #e3aeb4;font-size:14px">Import JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(this)"></label></div><footer>APNA DIN ❤️ No account. Sab tumhare browser mein save. Tumhara data, tumhare browser mein.</footer>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10);
 let S=JSON.parse(localStorage.getItem('apnaDin')||'{}');
-S.dums=S.dums||[];S.tasks=S.tasks||[{t:'Fajr ke baad 10 min Quran',done:false},{t:'Training / walk 30 min',done:false}];
+S.dums=S.dums||[];S.tasks=S.tasks||[];
 S.pray=S.pray||{};S.qaza=S.qaza||0;S.dhikr=S.dhikr||0;S.foot=S.foot||[];S.days=S.days||{};
 const save=()=>localStorage.setItem('apnaDin',JSON.stringify(S));
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);navigator.vibrate&&navigator.vibrate(8)};
@@ -79,10 +79,10 @@ function render(){
  $('qaza').textContent=S.qaza;$('dhikr').textContent=S.dhikr;
  const done=P.filter(p=>S.pray[today][p]).length;S.days[today]=done>=3;
  $('dots').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5),k=d.toISOString().slice(0,10);return `<div class="dot ${S.days[k]?'on':''}">${'SMTWTFS'[d.getDay()]}</div>`}).join('');
- $('dumpList').innerHTML=S.dums.slice(0,6).map(d=>`<li><span>${d.replace(/</g,'&lt;')}</span></li>`).join('');
+ $('dumpList').innerHTML=(S.dums.length?'':'<li><span class="mut">Abhi khaali hai — pehla dump daalo ❤️</span></li>')+S.dums.slice(0,6).map(d=>`<li><span>${d.replace(/</g,'&lt;')}</span></li>`).join('');
  $('fTotalMin').textContent=S.foot.reduce((a,f)=>a+f.min,0);$('fTotalGoals').textContent=S.foot.reduce((a,f)=>a+f.goals,0);
- $('fList').innerHTML=S.foot.slice(-5).reverse().map(f=>`<li><span>⚽ ${f.min} min · ${f.goals} goals · ${f.date}</span></li>`).join('');
- $('taskList').innerHTML=S.tasks.map((t,i)=>`<li class="${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${t.t.replace(/</g,'&lt;')}</span></li>`).join('');
+ $('fList').innerHTML=(S.foot.length?'':'<li><span class="mut">Koi session nahi — pehla log karo ⚽</span></li>')+S.foot.slice(-5).reverse().map(f=>`<li><span>⚽ ${f.min} min · ${f.goals} goals · ${f.date}</span></li>`).join('');
+ $('taskList').innerHTML=(S.tasks.length?'':'<li><span class="mut">Aaj ke tasks likho, ek ek karke khatam karo 🔥</span></li>')+S.tasks.map((t,i)=>`<li class="${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${t.t.replace(/</g,'&lt;')}</span></li>`).join('');
  const pct=S.tasks.length?Math.round(S.tasks.filter(t=>t.done).length/S.tasks.length*100):0;
  $('taskBar').style.width=pct+'%';$('taskPct').textContent=pct+'% done — '+S.tasks.filter(t=>t.done).length+'/'+S.tasks.length+' tasks';
  save();window.lucide&&lucide.createIcons();
@@ -95,6 +95,8 @@ function addTask(){const v=$('taskIn').value.trim();if(!v)return;S.tasks.push({t
 function toggleTask(i){S.tasks[i].done=!S.tasks[i].done;render()}
 function shareCard(){const P=['Fajr','Zuhr','Asr','Maghrib','Isha'],done=P.filter(p=>S.pray[today]&&S.pray[today][p]).length;
  const txt=`❤️ APNA DIN — aaj ka din sorted\nNamaz: ${done}/5 · Dhikr: ${S.dhikr} · Tasks: ${S.tasks.filter(t=>t.done).length}/${S.tasks.length} · Football: ${S.foot.reduce((a,f)=>a+f.min,0)} min\nHar bande ka din, sorted.`;
- navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>toast('Share card copied 📋')):toast(txt)}
+ if(navigator.share){navigator.share({title:'APNA DIN',text:txt}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Share card copied 📋'))}}
+function exportJSON(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='apna-din.json';a.click();toast('Exported ⬇️')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);render();toast('Import ho gaya ❤️')}catch(e){toast('File sahi nahi')}})}
 render();
 </script></body></html>
