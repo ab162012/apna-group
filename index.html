@@ -586,4 +586,13 @@ $('#search').addEventListener('keydown',e=>{if(e.key=='Enter')toast('Search: '+e
 document.addEventListener('pointermove',e=>{const b=e.target.closest('.liquid');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')}});
 renderSquad();renderStreak();renderPoll();renderOrder();renderFeed();renderPicks();renderMsgs();setSong(0);
 </script>
-</body></html>
+<style>/* glassmorphic magnifying dock */
+.dock{align-items:flex-end}
+.dock button{transform-origin:bottom center;will-change:transform}
+.dock button::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--maroon);color:#fff;font:700 11px Manrope;padding:5px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
+.dock button:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+</style><script>// magnifying dock: cosine scale 48->80 within 140px, touch = tap only
+(function(){const dock=document.querySelector('.dock');if(!dock)return;const btns=[...dock.querySelectorAll('button')];btns.forEach(b=>b.dataset.tip=b.getAttribute('aria-label')||b.title||'');
+dock.addEventListener('mousemove',e=>{btns.forEach(b=>{const r=b.getBoundingClientRect();const d=Math.abs(e.clientX-(r.left+r.width/2));const s=d<140?1+0.66*Math.cos(d/140*Math.PI/2)**2:1;b.style.transform=`scale(${s}) translateY(${-(s-1)*18}px)`})});
+dock.addEventListener('mouseleave',()=>btns.forEach(b=>b.style.transform=''));})();
+</script></body></html>
