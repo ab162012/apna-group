@@ -527,7 +527,19 @@ h1,h2,h3,.page-title,.section-title{text-transform:uppercase;letter-spacing:.04e
 #loader .bar{width:210px;height:8px;border-radius:99px;background:rgba(255,247,245,.25);overflow:hidden}
 #loader .bar i{display:block;height:100%;width:40%;border-radius:99px;background:#FECE79;animation:load 1s ease-in-out infinite}
 @keyframes load{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
-</style><style>.liquid,.pop,.ghost,.primary-pill{border-radius:14px!important}.dock.hidden{display:none!important}.poll-card h2,.poll-card h3{color:#FFF7F5!important}.poll-card small{color:#F6D9DC!important}.banner h1,.banner h2,.player h2,.player h3,.login-card h1{color:#FFF7F5!important}</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad 👑</p><div class="bar"><i></i></div></div>
+</style><style>.liquid,.pop,.ghost,.primary-pill{border-radius:14px!important}.dock.hidden{display:none!important}.poll-card h2,.poll-card h3{color:#FFF7F5!important}.poll-card small{color:#F6D9DC!important}.banner h1,.banner h2,.player h2,.player h3,.login-card h1{color:#FFF7F5!important}
+/* GlassDock (VengeanceUI style) */
+.dock{gap:6px!important;padding:10px 12px!important;border-radius:26px!important;background:rgba(255,247,245,.55)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 24px 54px rgba(92,10,20,.30),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(92,10,20,.08)!important;align-items:flex-end!important}
+[data-theme=dark] .dock{background:rgba(43,10,14,.55)!important;border-color:rgba(246,217,220,.3)!important}
+.dock button{width:64px!important;height:auto!important;min-height:58px;padding:8px 4px 6px!important;border-radius:18px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(255,255,255,.35)!important;color:#5C0A14!important;font-family:Poppins;font-weight:700;transform-origin:bottom center;transition:transform .18s ease,background .18s;position:relative}
+[data-theme=dark] .dock button{background:rgba(255,247,245,.10)!important;color:#FFF7F5!important}
+.dock button .dock-ico{font-size:22px;line-height:1;display:grid;place-items:center}
+.dock button .dock-ico svg{width:23px;height:23px}
+.dock button .dock-label{display:block!important;font-size:11px;font-weight:700;letter-spacing:.01em}
+.dock button.on{background:linear-gradient(145deg,#E63946,#C81E2B 55%,#5C0A14)!important;color:#fff!important;box-shadow:0 12px 26px rgba(200,30,43,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.dock button:not(.on):hover{background:rgba(246,217,220,.85)!important}
+.dock .unread{position:absolute;top:4px;right:8px;background:#C81E2B;color:#fff;font:800 10px Poppins;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid #FFF7F5}
+</style><svg class="plane-svg" viewBox="0 0 400 225" aria-hidden="true"><path class="trail" d="M62 190C64 120 118 98 172 106S252 132 296 84 330 52 338 44"/><g class="pp" transform="translate(338,44) rotate(-38)"><path d="M30 0L-22-19-9-1z" fill="#fff"/><path d="M30 0L-9-1-13 17-2 8z" fill="#E63946"/><path d="M30 0L-2 8 9 19z" fill="#F6D9DC"/></g></svg><h1>apna group</h1><p>⚽ pakke bande, crowned squad 👑</p><div class="bar"><i></i></div></div>
 <script>window.__loadT=Date.now();addEventListener('DOMContentLoaded',function(){var wait=Math.max(0,1500-(Date.now()-window.__loadT));setTimeout(function(){var l=document.getElementById('loader');if(l){l.classList.add('done');setTimeout(function(){l.remove()},500)}},wait)});setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove()},4000);</script>
 
 <div id="intro" aria-hidden="true">
@@ -1010,4 +1022,4 @@ window.startTour=function(){i=0;show()};
 
 })();
 </script>
-</body></html>
+<script>(function(){var d=document.getElementById('dock');if(!d)return;function mag(e){var btns=d.querySelectorAll('button');btns.forEach(function(b){var r=b.getBoundingClientRect();var dist=Math.abs(e.clientX-(r.left+r.width/2));var sc=dist<110?1+0.38*Math.cos(dist/110*Math.PI/2):1;b.style.transform='scale('+sc.toFixed(3)+') translateY('+(-(sc-1)*14).toFixed(1)+'px)'})}d.addEventListener('mousemove',mag);d.addEventListener('mouseleave',function(){d.querySelectorAll('button').forEach(function(b){b.style.transform=''})})})();</script></body></html>
