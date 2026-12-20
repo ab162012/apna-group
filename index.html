@@ -566,7 +566,12 @@ body.dark{background:#2B0A0E!important;color:#FFF7F5}
 body.dark .set-card,body.dark .chat-list{background:#3A0710;color:#FFF7F5}
 body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 .heart{color:#E63946}
-</style>
+.add-song{display:grid;gap:10px;background:linear-gradient(150deg,#FFF7F5,#F6D9DC);border:2px solid #E63946;border-radius:22px;padding:18px;margin-bottom:16px}
+.add-song h3{margin:0;color:#5C0A14;text-transform:uppercase}
+.add-song input{width:100%;box-sizing:border-box;border:2px solid #F6D9DC;border-radius:14px;padding:12px 14px;font:inherit;background:#fff;color:#2B0A0E}
+.add-song .row{display:flex;gap:12px;align-items:center}
+.add-song img{width:96px;height:64px;object-fit:cover;border-radius:12px;display:none}
+.add-song button{flex:1}</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading apna group"><style>
@@ -680,7 +685,10 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
       <div class="queue" id="queue"></div><div class="embed" id="embedBox">Add a YouTube / Spotify link and the real player loads here.</div>
     </div>
     <div class="music-side">
-      <article class="card"><div class="card-head"><h2>🔥 Popular songs</h2><button class="pop small" data-act="addSong">+ Add song</button></div><div id="picks"></div></article>
+      <article class="card"><div class="card-head"><h2>🔥 Popular songs</h2><button class="pop small" data-act="addSong">+ Add song</button></div><div class="add-song"><h3>➕ Add music directly</h3>
+<input id="directLink" placeholder="Paste YouTube link…" aria-label="YouTube link">
+<div class="row"><img id="directThumb" alt="Song thumbnail"><input id="directTitle" placeholder="Song title (auto-filled)" aria-label="Song title"></div>
+<button class="liquid" id="directAdd">Add to squad queue ▶</button></div><div id="picks"></div></article>
       <article class="card"><div class="card-head"><h2>👑 Top bande</h2><small>Trending pickers</small></div><div class="artist-circles" id="artistCircles"></div></article>
     </div>
   </div>
@@ -1106,5 +1114,24 @@ var tt=document.getElementById('themeTgl');tt.onclick=function(){document.body.c
 var nt=document.getElementById('notifTgl');nt.onclick=function(){nt.classList.toggle('on');toast(nt.classList.contains('on')?'Notifications on 🔔':'Notifications off')};
 document.getElementById('saveProfile').onclick=function(){toast('Profile saved ❤️ '+document.getElementById('setName').value)};
 document.getElementById('demoReset').onclick=function(){try{localStorage.clear()}catch(e){}location.reload()};
+})();
+</script><script>
+(function(){
+var link=document.getElementById('directLink'),title=document.getElementById('directTitle'),thumb=document.getElementById('directThumb');
+function ytId(v){var m=v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);return m?m[1]:null}
+function preview(){var id=ytId(link.value.trim());if(!id){thumb.style.display='none';return}
+thumb.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';thumb.style.display='block';
+if(!title.value){fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id).then(function(r){return r.json()}).then(function(d){if(d&&d.title&&!title.value)title.value=d.title}).catch(function(){})}}
+link.addEventListener('input',preview);link.addEventListener('paste',function(){setTimeout(preview,50)});
+function save(){try{localStorage.setItem('ag-songs',JSON.stringify(songs.slice(4)))}catch(e){}}
+try{var saved=JSON.parse(localStorage.getItem('ag-songs')||'[]');saved.forEach(function(s){songs.push(s)});if(saved.length)renderPicks()}catch(e){}
+document.getElementById('directAdd').onclick=function(){
+var id=ytId(link.value.trim());if(!id){link.focus();link.placeholder='Paste a valid YouTube link ❤️';return}
+var t=title.value.trim()||'Squad pick';
+songs.push([t,'YouTube · Added by Abdul',id,1,'Abdul']);renderPicks();save();playYT(id);
+var st=document.getElementById('songTitle');if(st)st.textContent=t;
+var cv=document.getElementById('cover');if(cv)cv.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+link.value='';title.value='';thumb.style.display='none';
+var toast=document.getElementById('toast');if(toast){toast.textContent='Song added ❤️ '+t;toast.classList.remove('hidden');setTimeout(function(){toast.classList.add('hidden')},2400)}};
 })();
 </script></body></html>
