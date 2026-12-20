@@ -603,6 +603,38 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 #mini{bottom:24px!important}
 @media(max-width:760px){.cognify button{padding:10px 13px}.cognify .dock-label{display:none}.nav-dp{display:none}}
 </style>
+<style>
+/* Moonit chat two-column red/cream */
+.chat-wrap{display:grid!important;grid-template-columns:360px 1fr!important;gap:22px!important;align-items:start}
+.chat-list{background:#FFF7F5!important;border:1px solid #F6D9DC;border-radius:28px;padding:24px!important;box-shadow:0 18px 44px rgba(92,10,20,.10);color:#2B0A0E}
+.chat-list h1{color:#5C0A14;margin:0 0 6px}
+.recent-label{font-weight:700;color:#C81E2B;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.chat-list .stories{display:flex;gap:14px;overflow:auto;padding:6px 2px 12px}
+.crow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:20px;padding:13px 12px;cursor:pointer;font:inherit;color:#2B0A0E;transition:.2s}
+.crow:hover,.crow:first-child{background:#F6D9DC}
+.crow img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff}
+.crow div{flex:1;min-width:0}.crow strong{display:block;color:#5C0A14}.crow small{color:#8A5A60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.crow span{text-align:right}.crow time{color:#8A5A60;font-size:12px;display:block}
+.crow .unread{background:#C81E2B;color:#fff;border-radius:999px;font-style:normal;font-weight:800;font-size:11px;padding:2px 8px;display:inline-block;margin-top:4px}
+.conversation{background:#FFF7F5!important;border:1px solid #F6D9DC;border-radius:28px;padding:24px!important;color:#2B0A0E!important;box-shadow:0 18px 44px rgba(92,10,20,.10)}
+.conv-head{display:flex;gap:13px;align-items:center;color:#5C0A14}.conv-head small{color:#8A5A60;display:block}
+.conversation .pinned{background:#F6D9DC!important;border:0!important;color:#5C0A14!important}
+.messages{display:flex;flex-direction:column;gap:10px;padding:18px 2px;max-height:54vh;overflow:auto}
+.messages .msg{max-width:74%;border-radius:22px;padding:12px 16px;background:#EFE9E7!important;color:#2B0A0E!important;align-self:flex-start;box-shadow:none}
+.messages .msg.own{background:linear-gradient(140deg,#E63946,#C81E2B)!important;color:#fff!important;align-self:flex-end;border-bottom-right-radius:8px}
+.messages .msg:not(.own){border-bottom-left-radius:8px}
+.messages .msg b{display:block;font-size:12px;opacity:.75;margin-bottom:3px}
+.messages .msg time{display:block;font-size:11px;opacity:.65;margin-top:5px;text-align:right}
+.messages .msg img{width:100%;max-width:300px;border-radius:16px;display:block;margin:6px 0}
+.messages .sys{align-self:center;background:#F6D9DC;color:#5C0A14;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
+.composer{display:flex;gap:9px;align-items:center;background:#fff!important;border:1.5px solid #F6D9DC;border-radius:999px;padding:7px!important;margin-top:14px}
+.composer input{flex:1;background:transparent;border:0;color:#2B0A0E!important;outline:0;padding:0 12px;font:inherit}
+.composer input::placeholder{color:#B08A8F}
+.composer .send{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:#141414;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.28);transition:.2s}
+.composer .send:hover{transform:scale(1.07)}
+.composer .icon-btn{background:#F6D9DC;color:#5C0A14;border:0;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:16px}
+@media(max-width:900px){.chat-wrap{grid-template-columns:1fr!important}.chat-list{display:block!important}}
+</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading apna group"><style>
@@ -723,12 +755,12 @@ body.dark .set-card h2,body.dark .tgl{color:#F6D9DC}
 
 <section class="page" id="page-chat">
   <div class="chat-wrap">
-    <div class="chat-list"><h1>💬 Chats</h1><div class="stories small" id="chatStories"></div><div class="chips"><button class="chip on">All</button><button class="chip">Squad</button><button class="chip">Polls</button></div><div id="chatRows"></div></div>
+    <div class="chat-list"><h1>💬 Chats</h1><p class="recent-label">Recent squad</p><div class="stories small" id="chatStories"></div><div class="chips"><button class="chip on">All</button><button class="chip">Squad</button><button class="chip">Polls</button></div><div id="chatRows"></div></div>
     <div class="conversation">
       <div class="conv-head"><div class="stack" id="chatStack"></div><div><strong>Galli XI</strong><small>8 bande · <span id="chatPakka">5</span> pakke</small></div><button class="icon-btn" data-act="share">↗</button></div>
       <div class="pinned"><div><small>PINNED PLAN</small><strong>Sunday Turf · 4:00 PM · Arena</strong><p>Rs 750 each · <span id="pinCount">5/8</span> pakke</p></div><button class="liquid small pakka-btn">Main pakka</button></div>
       <div class="messages" id="messages"></div><div class="typing hidden" id="typing"><span></span><span></span><span></span> Salaar is typing…</div><div class="share-row"><button data-share="plan">📌 Share plan</button><button data-share="song">♫ Share song</button><button data-share="moment">📸 Share moment</button><button data-share="poll">▤ Poll</button></div><div class="emoji-picker hidden" id="emojiPicker"><button data-emoji="♥">♥</button><button data-emoji="♨">♨</button><button data-emoji="♛">♛</button><button data-emoji="☕">☕</button><button data-emoji="⚽">⚽</button><button data-emoji="✦">✦</button><button data-emoji="😂">😂</button><button data-emoji="🔥">🔥</button><button data-emoji="👏">👏</button><button data-emoji="🙌">🙌</button><button data-emoji="😎">😎</button><button data-emoji="🤝">🤝</button></div>
-      <div class="composer"><button class="icon-btn" data-act="attach">+</button><input id="msgInput" placeholder="Type a message"><button class="icon-btn" data-act="emoji">♡</button><button class="send" id="sendBtn">➤</button></div>
+      <div class="composer"><button class="icon-btn" data-act="attach">+</button><input id="msgInput" placeholder="Type message"><button class="icon-btn" data-act="emoji">♡</button><button class="send" id="sendBtn">➤</button></div>
     </div>
   </div>
 </section>
